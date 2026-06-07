@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="30.0.4">
+  <diagram name="LLD – Google SecOps Hybrid with SOAR &amp; ServiceNow">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2000" pageHeight="920" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ── Title ─────────────────────────────────────── -->
+        <mxCell id="2" value="LLD – Google SecOps Hybrid with SOAR &amp; ServiceNow Integration" style="text;html=1;strokeColor=none;fillColor=#1B3A6B;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontColor=#ffffff;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="14" width="1940" height="44" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════════
+             ZONE BACKGROUND RECTANGLES  (pointerEvents=0)
+        ══════════════════════════════════════════════════ -->
+
+        <!-- Zone 1 – On-Prem (green) -->
+        <mxCell id="3" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FFF0;strokeColor=#57A64A;strokeWidth=3;verticalAlign=top;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="68" width="570" height="650" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="Branch / On-Prem Sources (10.20.0.0/16)" style="text;html=1;strokeColor=none;fillColor=#57A64A;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=11;fontStyle=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="68" width="570" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- Zone 2 – Cloud/SaaS (purple) -->
+        <mxCell id="5" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF5FF;strokeColor=#9673A6;strokeWidth=3;verticalAlign=top;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="615" y="68" width="340" height="650" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Cloud &amp; SaaS Sources" style="text;html=1;strokeColor=none;fillColor=#9673A6;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=11;fontStyle=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="615" y="68" width="340" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- Zone 3 – Google SecOps (blue) -->
+        <mxCell id="7" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0F4FF;strokeColor=#4A7BC8;strokeWidth=3;verticalAlign=top;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="970" y="68" width="520" height="650" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="Google SecOps Platform" style="text;html=1;strokeColor=none;fillColor=#4A7BC8;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=11;fontStyle=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="970" y="68" width="520" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- Zone 4 – ServiceNow (orange/amber) -->
+        <mxCell id="9" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8F0;strokeColor=#D79B00;strokeWidth=3;verticalAlign=top;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1505" y="68" width="465" height="650" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="ServiceNow ITSM &amp; Analyst Response" style="text;html=1;strokeColor=none;fillColor=#D79B00;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=11;fontStyle=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1505" y="68" width="465" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════════
+             ZONE 1 — SHAPES
+        ══════════════════════════════════════════════════ -->
+
+        <!-- Network Devices sub-panel -->
+        <mxCell id="11" value="Network Devices" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDE7;strokeColor=#888888;strokeWidth=1;dashed=1;fontSize=10;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="45" y="106" width="255" height="185" as="geometry" />
+        </mxCell>
+
+        <mxCell id="12" value="Router" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.routers.router;" vertex="1" parent="1">
+          <mxGeometry x="58" y="128" width="55" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Switch" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.switches.workgroup_switch;" vertex="1" parent="1">
+          <mxGeometry x="152" y="142" width="70" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="Wireless AP" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.wireless.wireless_access_point;" vertex="1" parent="1">
+          <mxGeometry x="58" y="212" width="50" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="Palo Alto FW" style="strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#FA582D;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.security.firewall;" vertex="1" parent="1">
+          <mxGeometry x="168" y="208" width="40" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Server / Endpoint sources label -->
+        <mxCell id="22" value="Server / Endpoint Sources" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="45" y="305" width="205" height="18" as="geometry" />
+        </mxCell>
+
+        <mxCell id="16" value="Windows Servers" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#505050;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.office.servers.windows_server;" vertex="1" parent="1">
+          <mxGeometry x="45" y="328" width="52" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="Linux Servers" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#005F4B;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.linux_server;" vertex="1" parent="1">
+          <mxGeometry x="118" y="328" width="50" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="DNS / DHCP Server" style="verticalLabelPosition=bottom;sketch=0;aspect=fixed;html=1;verticalAlign=top;strokeColor=none;align=center;outlineConnect=0;shape=mxgraph.citrix.dhcp_server;" vertex="1" parent="1">
+          <mxGeometry x="188" y="328" width="55" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="User Endpoints" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#036897;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.pc;" vertex="1" parent="1">
+          <mxGeometry x="268" y="328" width="50" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Syslog Collector -->
+        <mxCell id="20" value="Syslog Collector" style="verticalLabelPosition=bottom;sketch=0;html=1;fillColor=#6ABD46;strokeColor=#ffffff;verticalAlign=top;align=center;pointerEvents=1;points=[[0.085,0.085,0],[0.915,0.085,0],[0.915,0.915,0],[0.085,0.915,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.cisco_safe.compositeIcon;bgIcon=mxgraph.cisco_safe.architecture.generic_appliance;resIcon=mxgraph.cisco_safe.architecture.log_collector;" vertex="1" parent="1">
+          <mxGeometry x="95" y="462" width="55" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Chronicle Forwarder -->
+        <mxCell id="21" value="Chronicle Forwarder (Linux VM)" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#0050EF;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.linux_server;" vertex="1" parent="1">
+          <mxGeometry x="330" y="462" width="50" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Zone 1 caption -->
+        <mxCell id="23" value="Local Collection &amp; Forwarding — Branch Site" style="text;html=1;strokeColor=#57A64A;fillColor=#D5E8D4;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="704" width="570" height="18" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════════
+             ZONE 2 — CLOUD / SAAS SOURCES
+        ══════════════════════════════════════════════════ -->
+
+        <mxCell id="30" value="Google Workspace" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4285F4;strokeColor=#1967D2;fontColor=#ffffff;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="630" y="115" width="305" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="31" value="GCP Cloud Audit Logs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#34A853;strokeColor=#1E7E34;fontColor=#ffffff;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="630" y="172" width="305" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="32" value="Office 365 (via API)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D83B01;strokeColor=#A02B00;fontColor=#ffffff;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="630" y="229" width="305" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="33" value="CrowdStrike Falcon" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#00033C;strokeColor=#000020;fontColor=#E01B22;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="630" y="286" width="305" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="34" value="Okta Identity" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#007DC1;strokeColor=#005A8E;fontColor=#ffffff;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="630" y="343" width="305" height="42" as="geometry" />
+        </mxCell>
+
+        <!-- Zone 2 caption -->
+        <mxCell id="35" value="Cloud &amp; SaaS Log Sources" style="text;html=1;strokeColor=#9673A6;fillColor=#E1D5E7;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="615" y="704" width="340" height="18" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════════
+             ZONE 3 — GOOGLE SECOPS PLATFORM
+        ══════════════════════════════════════════════════ -->
+
+        <!-- Google SecOps engine container -->
+        <mxCell id="40" value="Google SecOps" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F0FF;strokeColor=#4A7BC8;strokeWidth=2;fontSize=12;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="983" y="105" width="496" height="225" as="geometry" />
+        </mxCell>
+
+        <mxCell id="41" value="Ingestion" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#4A7BC8;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="997" y="138" width="100" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="42" value="UDM Normalization" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#4A7BC8;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="138" width="120" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="43" value="Detection Engine (YARA-L)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1245" y="138" width="125" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="44" value="Search &amp; Investigation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#4A7BC8;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="188" width="120" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- Internal flow arrows inside SecOps box -->
+        <mxCell id="48" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#4A7BC8;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="41" target="42">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="49" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#9673A6;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="42" target="43">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="50" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#9673A6;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="43" target="44">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Google SecOps SOAR -->
+        <mxCell id="45" value="Google SecOps SOAR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="983" y="365" width="496" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Alert → SOAR trigger arrow -->
+        <mxCell id="53" value="Alert → SOAR Case" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#9673A6;strokeWidth=1.5;endArrow=block;endFill=1;dashed=1;fontSize=9;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="40" target="45">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- SOC Analyst Workstation -->
+        <mxCell id="46" value="SOC Analyst WS" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.laptop;" vertex="1" parent="1">
+          <mxGeometry x="987" y="452" width="70" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- SecOps Admin Workstation -->
+        <mxCell id="47" value="SecOps Admin WS" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#505050;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.pc;" vertex="1" parent="1">
+          <mxGeometry x="1105" y="452" width="50" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Zone 3 caption -->
+        <mxCell id="51" value="Google SecOps Cloud Platform — Detection, Investigation &amp; SOAR" style="text;html=1;strokeColor=#4A7BC8;fillColor=#DAE8FC;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="970" y="704" width="520" height="18" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════════
+             ZONE 4 — SERVICENOW ITSM
+        ══════════════════════════════════════════════════ -->
+
+        <!-- ServiceNow Instance header -->
+        <mxCell id="60" value="ServiceNow Instance" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#62D84E;strokeColor=#3B7D27;fontColor=#ffffff;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1520" y="105" width="435" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="61" value="Incident Management" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#D6B656;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1520" y="172" width="140" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="62" value="Case / Ticket Queue" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#D6B656;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1672" y="172" width="130" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="63" value="Assignment Group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#D6B656;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1520" y="220" width="140" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- SOC Analyst (Zone 4) -->
+        <mxCell id="64" value="SOC Analyst" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.laptop;" vertex="1" parent="1">
+          <mxGeometry x="1682" y="218" width="70" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="65" value="Incident Status Updates" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#D79B00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1520" y="380" width="165" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="66" value="Closure / Resolution Notes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#D79B00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1697" y="380" width="165" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- Zone 4 caption -->
+        <mxCell id="67" value="ITSM Incident Handling &amp; Analyst Workflow" style="text;html=1;strokeColor=#D79B00;fillColor=#FFE6CC;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="1505" y="704" width="465" height="18" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════════
+             ARROWS — ZONE 1 INTERNAL
+        ══════════════════════════════════════════════════ -->
+
+        <!-- Palo Alto FW → Syslog Collector (orange) -->
+        <mxCell id="80" value="UDP 514 / TCP 6514 Syslog" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#FF8C00;strokeWidth=2.5;endArrow=block;endFill=1;fontSize=9;fontColor=#FF8C00;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="15" target="20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Network Devices sub-panel → Syslog Collector (orange) -->
+        <mxCell id="81" value="UDP 514 Syslog" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#FF8C00;strokeWidth=2.5;endArrow=block;endFill=1;fontSize=9;fontColor=#FF8C00;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="11" target="20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Windows Servers → Chronicle Forwarder (blue) -->
+        <mxCell id="82" value="WinRM 5985/5986" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0070C0;strokeWidth=2.5;endArrow=block;endFill=1;fontSize=9;fontColor=#0070C0;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="16" target="21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Linux Servers → Syslog Collector (orange) -->
+        <mxCell id="83" value="TCP 6514" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#FF8C00;strokeWidth=2.5;endArrow=block;endFill=1;fontSize=9;fontColor=#FF8C00;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="17" target="20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- DNS/DHCP → Syslog Collector (orange) -->
+        <mxCell id="84" value="UDP 514" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#FF8C00;strokeWidth=2.5;endArrow=block;endFill=1;fontSize=9;fontColor=#FF8C00;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="18" target="20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- User Endpoints → Chronicle Forwarder (blue) -->
+        <mxCell id="85" value="HTTPS 443" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0070C0;strokeWidth=2.5;endArrow=block;endFill=1;fontSize=9;fontColor=#0070C0;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="19" target="21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Syslog Collector → Chronicle Forwarder (blue) -->
+        <mxCell id="86" value="Forward" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0070C0;strokeWidth=2.5;endArrow=block;endFill=1;fontSize=9;fontColor=#0070C0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="20" target="21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ── Chronicle Forwarder → Google SecOps (purple, crosses Zone 2) -->
+        <mxCell id="87" value="HTTPS 443&#xa;Chronicle Forwarder Protocol" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#7030A0;strokeWidth=2.5;endArrow=block;endFill=1;fontSize=9;fontColor=#7030A0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;" edge="1" parent="1" source="21" target="40">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="489" />
+              <mxPoint x="600" y="460" />
+              <mxPoint x="968" y="460" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════════
+             ARROWS — ZONE 2 → ZONE 3 (Cloud/SaaS Feed API)
+        ══════════════════════════════════════════════════ -->
+
+        <mxCell id="88" value="HTTPS 443 | Feed API" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#7030A0;strokeWidth=2;endArrow=block;endFill=1;fontSize=9;fontColor=#7030A0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="30" target="40">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="89" value="HTTPS 443 | Feed API" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#7030A0;strokeWidth=2;endArrow=block;endFill=1;fontSize=9;fontColor=#7030A0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.38;entryDx=0;entryDy=0;" edge="1" parent="1" source="31" target="40">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="90" value="HTTPS 443 | API / Feed Ingestion" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#7030A0;strokeWidth=2;endArrow=block;endFill=1;fontSize=9;fontColor=#7030A0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="32" target="40">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="91" value="HTTPS 443 | API / Feed Ingestion" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#7030A0;strokeWidth=2;endArrow=block;endFill=1;fontSize=9;fontColor=#7030A0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.63;entryDx=0;entryDy=0;" edge="1" parent="1" source="33" target="40">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="92" value="HTTPS 443 | API / Feed Ingestion" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#7030A0;strokeWidth=2;endArrow=block;endFill=1;fontSize=9;fontColor=#7030A0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.76;entryDx=0;entryDy=0;" edge="1" parent="1" source="34" target="40">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════════
+             ARROWS — ZONE 3 ↔ ZONE 4
+        ══════════════════════════════════════════════════ -->
+
+        <!-- SOAR → ServiceNow: Create/Update Incident (green, going right) -->
+        <mxCell id="93" value="HTTPS 443 / REST API&#xa;Create / Update Incident" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2D7600;strokeWidth=2.5;endArrow=block;endFill=1;fontSize=9;fontColor=#2D7600;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="45" target="60">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ServiceNow → SOAR: Status Sync (green, loops below zones) -->
+        <mxCell id="97" value="HTTPS 443 / REST API | Status Sync" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2D7600;strokeWidth=2.5;endArrow=block;endFill=1;fontSize=9;fontColor=#2D7600;labelBackgroundColor=#ffffff;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="60" target="45">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1737" y="730" />
+              <mxPoint x="1231" y="730" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- SOC Analyst WS → Google SecOps (purple) -->
+        <mxCell id="94" value="HTTPS 443 | Google SecOps UI" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#7030A0;strokeWidth=2;endArrow=block;endFill=1;fontSize=9;fontColor=#7030A0;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.08;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="46" target="40">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- SecOps Admin WS → Google SecOps (purple) -->
+        <mxCell id="95" value="HTTPS 443 | Admin Console" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#7030A0;strokeWidth=2;endArrow=block;endFill=1;fontSize=9;fontColor=#7030A0;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.22;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="47" target="40">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- SOC Analyst (Zone 4) → ServiceNow (purple) -->
+        <mxCell id="96" value="HTTPS 443 | Incident Console" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#7030A0;strokeWidth=2;endArrow=block;endFill=1;fontSize=9;fontColor=#7030A0;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.88;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="64" target="60">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════════
+             BOTTOM — LEGEND
+        ══════════════════════════════════════════════════ -->
+
+        <mxCell id="100" value="Legend — Traffic Types" style="swimlane;startSize=22;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="738" width="475" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="101" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF8C00;strokeColor=none;" vertex="1" parent="100">
+          <mxGeometry x="12" y="30" width="38" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="101b" value="Orange — Syslog / Logs — UDP 514 / TCP 6514" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="100">
+          <mxGeometry x="58" y="27" width="390" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="102" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0070C0;strokeColor=none;" vertex="1" parent="100">
+          <mxGeometry x="12" y="54" width="38" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="102b" value="Blue — Windows / Forwarder / Collector Traffic — WinRM 5985/5986" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="100">
+          <mxGeometry x="58" y="51" width="390" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="103" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#7030A0;strokeColor=none;" vertex="1" parent="100">
+          <mxGeometry x="12" y="78" width="38" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="103b" value="Purple — API / Management / Secure Ingestion — HTTPS 443" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="100">
+          <mxGeometry x="58" y="75" width="390" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="104" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2D7600;strokeColor=none;" vertex="1" parent="100">
+          <mxGeometry x="12" y="102" width="38" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="104b" value="Green — SOAR Automation / ITSM Incident Flow" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="100">
+          <mxGeometry x="58" y="99" width="390" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════════
+             BOTTOM — PORT / PROTOCOL TABLE
+        ══════════════════════════════════════════════════ -->
+
+        <mxCell id="110" value="&lt;b&gt;Port / Protocol Summary&lt;/b&gt;&lt;br/&gt;&lt;table border=&quot;1&quot; cellpadding=&quot;3&quot; cellspacing=&quot;0&quot; width=&quot;100%&quot; style=&quot;border-collapse:collapse;font-size:9px;&quot;&gt;&lt;tr style=&quot;background:#1B3A6B;color:white;&quot;&gt;&lt;th&gt;Port / Protocol&lt;/th&gt;&lt;th&gt;Purpose&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;UDP 514&lt;/td&gt;&lt;td&gt;Syslog from network/security devices to collectors&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;TCP 6514&lt;/td&gt;&lt;td&gt;Secure Syslog / Syslog over TLS&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;WinRM 5985/5986&lt;/td&gt;&lt;td&gt;Windows Event Forwarding / Windows event collection&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;HTTPS 443&lt;/td&gt;&lt;td&gt;Chronicle Forwarder, Feed API, Google SecOps UI, SOAR API, ServiceNow REST API&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;HTTPS 443&lt;/td&gt;&lt;td&gt;Analyst access to ServiceNow incident console&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="text;html=1;strokeColor=#666666;fillColor=#f5f5f5;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="520" y="738" width="640" height="122" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════════
+             BOTTOM — NOTES
+        ══════════════════════════════════════════════════ -->
+
+        <mxCell id="120" value="&lt;b&gt;Notes&lt;/b&gt;&lt;br/&gt;&lt;ul style=&quot;margin:2px;padding-left:16px;font-size:9px;&quot;&gt;&lt;li&gt;On-prem logs collected via Syslog Collector and Chronicle Forwarder.&lt;/li&gt;&lt;li&gt;Cloud sources (Google Workspace, GCP, Office 365, CrowdStrike, Okta) ingested via secure API-based feeds.&lt;/li&gt;&lt;li&gt;All events normalized into UDM for cross-source correlation.&lt;/li&gt;&lt;li&gt;YARA-L detection rules generate alerts inside Google SecOps.&lt;/li&gt;&lt;li&gt;Alerts trigger Google SecOps SOAR cases automatically.&lt;/li&gt;&lt;li&gt;SOAR creates and updates incidents in ServiceNow via REST API over HTTPS 443.&lt;/li&gt;&lt;li&gt;SOC analysts review, investigate, and update incidents from the ServiceNow console.&lt;/li&gt;&lt;li&gt;ServiceNow status updates synchronized back to Google SecOps SOAR (dashed green arrows).&lt;/li&gt;&lt;li&gt;All external integrations use encrypted HTTPS 443. Palo Alto XSOAR is not used in this architecture.&lt;/li&gt;&lt;/ul&gt;" style="text;html=1;strokeColor=#666666;fillColor=#f5f5f5;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1175" y="738" width="795" height="122" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

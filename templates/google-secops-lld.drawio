@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="LLD – Google SecOps">
+    <mxGraphModel dx="1500" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1900" pageHeight="970" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Bar -->
+        <mxCell id="2" value="LLD – Google SecOps On-Prem Collection via Chronicle Forwarder"
+          style="text;html=1;strokeColor=#1B3A6B;fillColor=#1B3A6B;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontColor=#FFFFFF;fontSize=16;fontStyle=1;"
+          vertex="1" parent="1">
+          <mxGeometry x="30" y="10" width="1840" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ======================================================= -->
+        <!-- ON-PREM SOURCES ZONE                                    -->
+        <!-- ======================================================= -->
+
+        <mxCell id="3" value=""
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FFF0;strokeColor=#57A64A;strokeWidth=3;pointerEvents=0;"
+          vertex="1" parent="1">
+          <mxGeometry x="30" y="70" width="840" height="590" as="geometry" />
+        </mxCell>
+
+        <mxCell id="4" value="On-Prem Sources (10.10.0.0/16)"
+          style="text;html=1;strokeColor=#57A64A;fillColor=#D5E8D4;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=13;fontStyle=1;"
+          vertex="1" parent="1">
+          <mxGeometry x="30" y="70" width="840" height="38" as="geometry" />
+        </mxCell>
+
+        <!-- Windows Servers -->
+        <mxCell id="10" value="Windows Servers"
+          style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#505050;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.office.servers.windows_server;fontSize=11;fontStyle=1;"
+          vertex="1" parent="1">
+          <mxGeometry x="80" y="145" width="60" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Linux Servers -->
+        <mxCell id="11" value="Linux Servers"
+          style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#005F4B;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.linux_server;fontSize=11;fontStyle=1;"
+          vertex="1" parent="1">
+          <mxGeometry x="80" y="310" width="60" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Palo Alto Firewall -->
+        <mxCell id="12" value="Palo Alto Firewall"
+          style="strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.security.firewall;fontSize=11;fontStyle=1;"
+          vertex="1" parent="1">
+          <mxGeometry x="83" y="460" width="55" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Syslog Collector -->
+        <mxCell id="13" value="Syslog Collector"
+          style="verticalLabelPosition=bottom;sketch=0;html=1;fillColor=#6ABD46;strokeColor=#ffffff;verticalAlign=top;align=center;pointerEvents=1;points=[[0.085,0.085,0],[0.915,0.085,0],[0.915,0.915,0],[0.085,0.915,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.cisco_safe.compositeIcon;bgIcon=mxgraph.cisco_safe.architecture.generic_appliance;resIcon=mxgraph.cisco_safe.architecture.log_collector;fontSize=11;fontStyle=1;"
+          vertex="1" parent="1">
+          <mxGeometry x="390" y="315" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Chronicle Forwarder (Linux VM) -->
+        <mxCell id="14" value="Chronicle Forwarder&#xa;(Linux VM)"
+          style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#0050EF;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.linux_server;fontSize=11;fontStyle=1;"
+          vertex="1" parent="1">
+          <mxGeometry x="665" y="310" width="60" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ======================================================= -->
+        <!-- GOOGLE SECOPS (CHRONICLE) ZONE                          -->
+        <!-- ======================================================= -->
+
+        <mxCell id="5" value=""
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0F4FF;strokeColor=#4A7BC8;strokeWidth=3;pointerEvents=0;"
+          vertex="1" parent="1">
+          <mxGeometry x="970" y="70" width="870" height="590" as="geometry" />
+        </mxCell>
+
+        <mxCell id="6" value="Google SecOps (Chronicle)"
+          style="text;html=1;strokeColor=#4A7BC8;fillColor=#DAE8FC;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=13;fontStyle=1;"
+          vertex="1" parent="1">
+          <mxGeometry x="970" y="70" width="870" height="38" as="geometry" />
+        </mxCell>
+
+        <!-- Chronicle Ingestion API -->
+        <mxCell id="20" value="Chronicle Ingestion API&#xa;(Forwarder)"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=11;fontStyle=1;arcSize=10;strokeWidth=2;"
+          vertex="1" parent="1">
+          <mxGeometry x="990" y="155" width="200" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- UDM Event Store (cylinder) -->
+        <mxCell id="21" value="UDM Event Store"
+          style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#4A7BC8;fontSize=11;fontStyle=1;strokeWidth=2;"
+          vertex="1" parent="1">
+          <mxGeometry x="990" y="330" width="200" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- Chronicle Detection Engine (YARA-L) -->
+        <mxCell id="22" value="Chronicle Detection Engine&#xa;(YARA-L)"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=11;fontStyle=1;arcSize=10;strokeWidth=2;"
+          vertex="1" parent="1">
+          <mxGeometry x="1290" y="235" width="220" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Chronicle Search / Investigation -->
+        <mxCell id="23" value="Chronicle Search /&#xa;Investigation"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#4A7BC8;fontSize=11;fontStyle=1;arcSize=10;strokeWidth=2;"
+          vertex="1" parent="1">
+          <mxGeometry x="1290" y="415" width="220" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- SOC Analyst Workstation (laptop icon) -->
+        <mxCell id="24" value="SOC Analyst&#xa;Workstation"
+          style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.laptop;fontSize=11;fontStyle=1;"
+          vertex="1" parent="1">
+          <mxGeometry x="1635" y="410" width="90" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- ======================================================= -->
+        <!-- ARROWS – ON-PREM SOURCES                                -->
+        <!-- ======================================================= -->
+
+        <!-- Windows Servers → Syslog Collector [orange] UDP 514 -->
+        <mxCell id="30" value="UDP 514&#xa;(WEF / Syslog)"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2.5;strokeColor=#FF8C00;fontColor=#333333;fontSize=9;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;"
+          edge="1" parent="1" source="10" target="13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Linux Servers → Syslog Collector [orange] TCP 6514 -->
+        <mxCell id="31" value="TCP 6514&#xa;(Syslog)"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2.5;strokeColor=#FF8C00;fontColor=#333333;fontSize=9;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;"
+          edge="1" parent="1" source="11" target="13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Palo Alto Firewall → Syslog Collector [orange] TCP 6514 CEF -->
+        <mxCell id="32" value="TCP 6514&#xa;(CEF / Syslog)"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2.5;strokeColor=#FF8C00;fontColor=#333333;fontSize=9;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;"
+          edge="1" parent="1" source="12" target="13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Syslog Collector → Chronicle Forwarder [blue] TCP 10514 -->
+        <mxCell id="33" value="TCP 10514&#xa;(Internal)"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2.5;strokeColor=#0070C0;fontColor=#333333;fontSize=9;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;"
+          edge="1" parent="1" source="13" target="14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Chronicle Forwarder → Chronicle Ingestion API [purple] HTTPS 443 -->
+        <mxCell id="34" value="HTTPS 443&#xa;(Chronicle Forwarder Protocol)"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2.5;strokeColor=#7030A0;fontColor=#333333;fontSize=9;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;"
+          edge="1" parent="1" source="14" target="20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ======================================================= -->
+        <!-- ARROWS – GOOGLE SECOPS (CHRONICLE)                      -->
+        <!-- ======================================================= -->
+
+        <!-- Chronicle Ingestion API → UDM Event Store [blue] Normalization -->
+        <mxCell id="35" value="Normalization (UDM)"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2.5;strokeColor=#0070C0;fontColor=#333333;fontSize=9;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;"
+          edge="1" parent="1" source="20" target="21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- UDM Event Store → Detection Engine [blue] YARA-L -->
+        <mxCell id="36" value="YARA-L Rule Matching"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2.5;strokeColor=#0070C0;fontColor=#333333;fontSize=9;fontStyle=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;"
+          edge="1" parent="1" source="21" target="22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- UDM Event Store → Search/Investigation [blue] UDM Search -->
+        <mxCell id="37" value="UDM Search"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2.5;strokeColor=#0070C0;fontColor=#333333;fontSize=9;fontStyle=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;"
+          edge="1" parent="1" source="21" target="23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Search/Investigation → SOC Analyst Workstation [purple] HTTPS 443 -->
+        <mxCell id="38" value="HTTPS 443&#xa;(Chronicle UI)"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2.5;strokeColor=#7030A0;fontColor=#333333;fontSize=9;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;"
+          edge="1" parent="1" source="23" target="24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ======================================================= -->
+        <!-- CAPTION BOXES                                           -->
+        <!-- ======================================================= -->
+
+        <mxCell id="40" value="On-Prem Log Sources"
+          style="text;html=1;strokeColor=#57A64A;fillColor=#D5E8D4;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=12;fontStyle=3;"
+          vertex="1" parent="1">
+          <mxGeometry x="30" y="668" width="840" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="41" value="Google SecOps Cloud Platform"
+          style="text;html=1;strokeColor=#4A7BC8;fillColor=#DAE8FC;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=12;fontStyle=3;"
+          vertex="1" parent="1">
+          <mxGeometry x="970" y="668" width="870" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ======================================================= -->
+        <!-- LEGEND (TRAFFIC TYPES)                                  -->
+        <!-- ======================================================= -->
+
+        <!-- Legend container -->
+        <mxCell id="50" value="Legend (Traffic Types)"
+          style="swimlane;startSize=30;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;fontStyle=1;html=1;rounded=1;"
+          vertex="1" parent="1">
+          <mxGeometry x="30" y="712" width="400" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- Orange swatch -->
+        <mxCell id="51" value=""
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FF8C00;strokeColor=#FF8C00;"
+          vertex="1" parent="50">
+          <mxGeometry x="15" y="48" width="28" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="52" value="Syslog / CEF Logs (UDP 514 / TCP 6514)"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=10;"
+          vertex="1" parent="50">
+          <mxGeometry x="53" y="46" width="330" height="18" as="geometry" />
+        </mxCell>
+
+        <!-- Blue swatch -->
+        <mxCell id="53" value=""
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0070C0;strokeColor=#0070C0;"
+          vertex="1" parent="50">
+          <mxGeometry x="15" y="88" width="28" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="54" value="Chronicle Forwarder Traffic (TCP 10514 / HTTPS 443)"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=10;"
+          vertex="1" parent="50">
+          <mxGeometry x="53" y="86" width="330" height="18" as="geometry" />
+        </mxCell>
+
+        <!-- Purple swatch -->
+        <mxCell id="55" value=""
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#7030A0;strokeColor=#7030A0;"
+          vertex="1" parent="50">
+          <mxGeometry x="15" y="128" width="28" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="56" value="Chronicle Ingestion API (HTTPS 443)"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=10;"
+          vertex="1" parent="50">
+          <mxGeometry x="53" y="126" width="330" height="18" as="geometry" />
+        </mxCell>
+
+        <!-- ======================================================= -->
+        <!-- PORT / PROTOCOL SUMMARY TABLE                           -->
+        <!-- ======================================================= -->
+
+        <mxCell id="60" value="&lt;b style=&quot;font-size:12px;&quot;&gt;Port / Protocol Summary&lt;/b&gt;&lt;br/&gt;&lt;table width=&quot;100%&quot; style=&quot;border-collapse:collapse;margin-top:6px;&quot;&gt;&lt;tr style=&quot;background:#1B3A6B;color:#ffffff;&quot;&gt;&lt;td style=&quot;padding:5px 8px;font-weight:bold;width:100px;&quot;&gt;Port&lt;/td&gt;&lt;td style=&quot;padding:5px 8px;font-weight:bold;&quot;&gt;Description&lt;/td&gt;&lt;/tr&gt;&lt;tr style=&quot;background:#f0f0f0;&quot;&gt;&lt;td style=&quot;padding:5px 8px;&quot;&gt;UDP 514&lt;/td&gt;&lt;td style=&quot;padding:5px 8px;&quot;&gt;Syslog from Windows servers&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:5px 8px;&quot;&gt;TCP 6514&lt;/td&gt;&lt;td style=&quot;padding:5px 8px;&quot;&gt;Secure Syslog / CEF from firewalls and Linux servers&lt;/td&gt;&lt;/tr&gt;&lt;tr style=&quot;background:#f0f0f0;&quot;&gt;&lt;td style=&quot;padding:5px 8px;&quot;&gt;TCP 10514&lt;/td&gt;&lt;td style=&quot;padding:5px 8px;&quot;&gt;Internal syslog relay to Chronicle Forwarder&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:5px 8px;&quot;&gt;HTTPS 443&lt;/td&gt;&lt;td style=&quot;padding:5px 8px;&quot;&gt;Chronicle Forwarder to Chronicle Ingestion API&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;"
+          style="text;html=1;strokeColor=#666666;fillColor=#F5F5F5;align=left;verticalAlign=top;spacingTop=10;spacingLeft=10;spacingRight=10;whiteSpace=wrap;rounded=1;fontSize=10;"
+          vertex="1" parent="1">
+          <mxGeometry x="445" y="712" width="495" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- ======================================================= -->
+        <!-- NOTES SECTION                                           -->
+        <!-- ======================================================= -->
+
+        <mxCell id="70" value="&lt;b style=&quot;font-size:12px;&quot;&gt;Notes&lt;/b&gt;&lt;ul style=&quot;margin:6px 0 0 18px;padding:0;&quot;&gt;&lt;li&gt;On-prem logs collected via syslog to a local syslog collector.&lt;/li&gt;&lt;li&gt;Chronicle Forwarder (Linux VM) securely forwards logs to Google SecOps.&lt;/li&gt;&lt;li&gt;All events normalized to UDM for cross-source correlation.&lt;/li&gt;&lt;li&gt;YARA-L detection rules enable real-time threat detection.&lt;/li&gt;&lt;li&gt;All data in transit encrypted using TLS.&lt;/li&gt;&lt;/ul&gt;"
+          style="text;html=1;strokeColor=#666666;fillColor=#FFFDE7;align=left;verticalAlign=top;spacingTop=10;spacingLeft=10;spacingRight=10;whiteSpace=wrap;rounded=1;fontSize=10;"
+          vertex="1" parent="1">
+          <mxGeometry x="955" y="712" width="885" height="200" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

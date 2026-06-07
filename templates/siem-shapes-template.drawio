@@ -1,0 +1,167 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="drawio" version="30.0.4">
+  <diagram name="SIEM Shapes Reference">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1800" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        
+        <mxCell id="2" value="SIEM Shapes Reference — Copy shapes from here into your diagram" style="text;html=1;strokeColor=none;fillColor=#1B3A6B;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontColor=#ffffff;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1740" height="40" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="10" value="MICROSOFT PRODUCTS" style="text;html=1;strokeColor=none;fillColor=#dae8fc;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="80" width="200" height="25" as="geometry" />
+        </mxCell>
+
+        <mxCell id="11" value="Microsoft Entra ID" style="image;html=1;aspect=fixed;align=center;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;image=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZWciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDA3OEQ0Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNjI2NEE3Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIxNCIgZmlsbD0idXJsKCNlZykiLz48Y2lyY2xlIGN4PSI1MCIgY3k9IjM1IiByPSIxNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOSIvPjxwYXRoIGQ9Ik0xOCA4MiBRMTggNTggNTAgNTggUTgyIDU4IDgyIDgyIFoiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjkiLz48L3N2Zz4=;" vertex="1" parent="1">
+          <mxGeometry x="30" y="115" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="Microsoft DNS" style="image;html=1;aspect=fixed;align=center;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;image=img/lib/mscae/DNS.svg;" vertex="1" parent="1">
+          <mxGeometry x="110" y="115" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Microsoft DHCP" style="verticalLabelPosition=bottom;sketch=0;aspect=fixed;html=1;verticalAlign=top;strokeColor=none;align=center;outlineConnect=0;shape=mxgraph.citrix.dhcp_server;" vertex="1" parent="1">
+          <mxGeometry x="190" y="115" width="55" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="Microsoft SQL Server" style="image;html=1;aspect=fixed;align=center;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;image=img/lib/mscae/SQL_Servers.svg;" vertex="1" parent="1">
+          <mxGeometry x="275" y="115" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="Microsoft Office 365" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#505050;labelPosition=center;verticalLabelPosition=bottom;outlineConnect=0;verticalAlign=top;align=center;shape=mxgraph.office.clouds.office_365;" vertex="1" parent="1">
+          <mxGeometry x="355" y="115" width="80" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="Microsoft Exchange" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#DF8C42;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.microsoft_exchange;" vertex="1" parent="1">
+          <mxGeometry x="465" y="115" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="Microsoft Defender" style="image;html=1;aspect=fixed;align=center;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;image=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZGciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDBBNEVGIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMDBCMjk0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZD0iTTUwIDUgTDg4IDIwIEw4OCA1MiBRODggNzggNTAgOTUgUTEyIDc4IDEyIDUyIEwxMiAyMCBaIiBmaWxsPSJ1cmwoI2RnKSIvPjxwYXRoIGQ9Ik0zNCA1MCBMNDYgNjQgTDY4IDM2IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjkiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==;" vertex="1" parent="1">
+          <mxGeometry x="545" y="115" width="50" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="MS Defender for Endpoint" style="image;html=1;aspect=fixed;align=center;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;image=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwMEE0RUYiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwMDYzQjEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cGF0aCBkPSJNNTAgNSBMODggMjAgTDg4IDUyIFE4OCA3OCA1MCA5NSBRMTIgNzggMTIgNTIgTDEyIDIwIFoiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMzQgNTAgTDQ2IDY0IEw2OCAzNiIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI5IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=;" vertex="1" parent="1">
+          <mxGeometry x="625" y="115" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="Windows Server" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#505050;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.office.servers.windows_server;" vertex="1" parent="1">
+          <mxGeometry x="705" y="115" width="52" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="Linux Server" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#005F4B;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.linux_server;" vertex="1" parent="1">
+          <mxGeometry x="785" y="115" width="50" height="55" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="30" value="FIREWALLS + NETWORK SECURITY" style="text;html=1;strokeColor=none;fillColor=#ffe6cc;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="230" width="260" height="25" as="geometry" />
+        </mxCell>
+
+        <mxCell id="31" value="Palo Alto Firewall" style="image;html=1;aspect=fixed;align=center;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;image=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iOCIgZmlsbD0iI0ZBNTgyRCIvPjx0ZXh0IHg9IjUwIiB5PSI0NiIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UGFsbyBBbHRvPC90ZXh0Pjx0ZXh0IHg9IjUwIiB5PSI2NiIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TmV0d29ya3M8L3RleHQ+PC9zdmc+;" vertex="1" parent="1">
+          <mxGeometry x="30" y="265" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="32" value="Palo Alto XSOAR" style="image;html=1;aspect=fixed;align=center;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;image=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iOCIgZmlsbD0iI0NDMDAwMCIvPjx0ZXh0IHg9IjUwIiB5PSI0MCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UGFsbyBBbHRvPC90ZXh0Pjx0ZXh0IHg9IjUwIiB5PSI2MCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+WFNPQVI8L3RleHQ+PC9zdmc+;" vertex="1" parent="1">
+          <mxGeometry x="110" y="265" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="33" value="Check Point Firewall" style="image;html=1;aspect=fixed;align=center;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;image=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iMTQiIGZpbGw9IiNDQzAwMDAiLz48cGF0aCBkPSJNMjIgNTIgTDQyIDcyIEw3OCAzMCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+;" vertex="1" parent="1">
+          <mxGeometry x="190" y="265" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="34" value="Generic Firewall (Cisco)" style="strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.security.firewall;" vertex="1" parent="1">
+          <mxGeometry x="275" y="265" width="40" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="35" value="SIEM" style="verticalLabelPosition=bottom;sketch=0;html=1;fillColor=#282828;strokeColor=none;verticalAlign=top;pointerEvents=1;align=center;shape=mxgraph.cisco_safe.security_icons.siem;" vertex="1" parent="1">
+          <mxGeometry x="355" y="265" width="50" height="41" as="geometry" />
+        </mxCell>
+        <mxCell id="36" value="Syslog Collector" style="verticalLabelPosition=bottom;sketch=0;html=1;fillColor=#6ABD46;strokeColor=#ffffff;verticalAlign=top;align=center;pointerEvents=1;points=[[0.085,0.085,0],[0.915,0.085,0],[0.915,0.915,0],[0.085,0.915,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.cisco_safe.compositeIcon;bgIcon=mxgraph.cisco_safe.architecture.generic_appliance;resIcon=mxgraph.cisco_safe.architecture.log_collector;" vertex="1" parent="1">
+          <mxGeometry x="435" y="265" width="55" height="55" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="40" value="IDENTITY + ACCESS" style="text;html=1;strokeColor=none;fillColor=#d5e8d4;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="390" width="180" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="41" value="Okta" style="image;html=1;aspect=fixed;align=center;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;image=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iOCIgZmlsbD0iIzAwN0RDMSIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjI2IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEwIi8+PC9zdmc+;" vertex="1" parent="1">
+          <mxGeometry x="30" y="425" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="42" value="EMAIL SECURITY" style="text;html=1;strokeColor=none;fillColor=#e1d5e7;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="150" y="390" width="150" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="43" value="Proofpoint" style="image;html=1;aspect=fixed;align=center;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;image=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iMTQiIGZpbGw9IiNGRjVBMDAiLz48cmVjdCB4PSIxOCIgeT0iMjgiIHdpZHRoPSI2NCIgaGVpZ2h0PSIxMSIgcng9IjQiIGZpbGw9IndoaXRlIi8+PHJlY3QgeD0iMTgiIHk9IjQ1IiB3aWR0aD0iNDQiIGhlaWdodD0iMTEiIHJ4PSI0IiBmaWxsPSJ3aGl0ZSIvPjxyZWN0IHg9IjE4IiB5PSI2MiIgd2lkdGg9IjU0IiBoZWlnaHQ9IjExIiByeD0iNCIgZmlsbD0id2hpdGUiLz48L3N2Zz4=;" vertex="1" parent="1">
+          <mxGeometry x="150" y="425" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="44" value="PROXY + WEB SECURITY" style="text;html=1;strokeColor=none;fillColor=#fff2cc;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="270" y="390" width="190" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="45" value="Zscaler Proxy" style="image;html=1;aspect=fixed;align=center;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;image=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iMTQiIGZpbGw9IiMwMDlCREUiLz48dGV4dCB4PSI1MCIgeT0iNzIiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjY4IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlo8L3RleHQ+PC9zdmc+;" vertex="1" parent="1">
+          <mxGeometry x="270" y="425" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="46" value="EDR / ENDPOINT" style="text;html=1;strokeColor=none;fillColor=#f8cecc;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="420" y="390" width="150" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="47" value="CrowdStrike EDR" style="image;html=1;aspect=fixed;align=center;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;image=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iMTQiIGZpbGw9IiMwMDAzM0MiLz48cG9seWdvbiBwb2ludHM9IjUwLDEwIDY4LDI4IDYwLDI4IDYwLDUwIDQwLDUwIDQwLDI4IDMyLDI4IiBmaWxsPSIjRTAxQjIyIi8+PHJlY3QgeD0iMjgiIHk9IjU4IiB3aWR0aD0iNDQiIGhlaWdodD0iOCIgcng9IjMiIGZpbGw9IiNFMDFCMjIiLz48dGV4dCB4PSI1MCIgeT0iODUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkNyb3dkU3RyaWtlPC90ZXh0Pjwvc3ZnPg==;" vertex="1" parent="1">
+          <mxGeometry x="420" y="425" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="48" value="THREAT INTEL" style="text;html=1;strokeColor=none;fillColor=#f5f5f5;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="570" y="390" width="150" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="49" value="Mandiant Threat Intel" style="image;html=1;aspect=fixed;align=center;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;image=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjRTMxRjI2Ii8+PHRleHQgeD0iNTAiIHk9IjczIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI3MiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5NPC90ZXh0Pjwvc3ZnPg==;" vertex="1" parent="1">
+          <mxGeometry x="570" y="425" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="50" value="CLOUD PLATFORMS" style="text;html=1;strokeColor=none;fillColor=#dae8fc;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="540" width="180" height="25" as="geometry" />
+        </mxCell>
+
+        <mxCell id="51" value="AWS CloudTrail" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudtrail;" vertex="1" parent="1">
+          <mxGeometry x="30" y="575" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="52" value="AWS Cloud" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.traditional_server;" vertex="1" parent="1">
+          <mxGeometry x="120" y="575" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="53" value="GCP Cloud Security" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;fillColor=#3B8DF1;verticalAlign=top;labelPosition=center;verticalLabelPosition=bottom;shape=mxgraph.gcp2.cloud_security;" vertex="1" parent="1">
+          <mxGeometry x="210" y="575" width="70" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="54" value="GCP Cloud" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;fillColor=#4285F4;verticalAlign=top;labelPosition=center;verticalLabelPosition=bottom;shape=mxgraph.gcp2.cloud;" vertex="1" parent="1">
+          <mxGeometry x="310" y="575" width="70" height="50" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="55" value="SOAR / ITSM" style="text;html=1;strokeColor=none;fillColor=#d5e8d4;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="700" width="150" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="56" value="ServiceNow" style="image;html=1;aspect=fixed;align=center;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;image=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjQ4IiBmaWxsPSIjNjJEODRFIi8+PHRleHQgeD0iNTAiIHk9IjQzIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5TZXJ2aWNlPC90ZXh0Pjx0ZXh0IHg9IjUwIiB5PSI2NCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Tm93PC90ZXh0Pjwvc3ZnPg==;" vertex="1" parent="1">
+          <mxGeometry x="30" y="735" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="57" value="Google SOAR (Chronicle)" style="image;html=1;aspect=fixed;align=center;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;image=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjQ4IiBmaWxsPSIjNDI4NUY0Ii8+PHRleHQgeD0iNTAiIHk9IjQyIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Hb29nbGU8L3RleHQ+PHRleHQgeD0iNTAiIHk9IjYyIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5TZWNPcHM8L3RleHQ+PC9zdmc+;" vertex="1" parent="1">
+          <mxGeometry x="110" y="735" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="60" value="NETWORK DEVICES" style="text;html=1;strokeColor=none;fillColor=#fff2cc;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="850" width="180" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="61" value="Router (Cisco)" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.routers.router;" vertex="1" parent="1">
+          <mxGeometry x="30" y="885" width="55" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="62" value="Switch (Cisco)" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.switches.workgroup_switch;" vertex="1" parent="1">
+          <mxGeometry x="115" y="885" width="70" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="63" value="Laptop / Analyst" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.laptop;" vertex="1" parent="1">
+          <mxGeometry x="215" y="885" width="70" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="64" value="Workstation" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#036897;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.pc;" vertex="1" parent="1">
+          <mxGeometry x="315" y="885" width="50" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="65" value="Cloud (Internet)" style="shape=cloud;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#333333;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="395" y="885" width="80" height="55" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="99" value="&lt;b&gt;HOW TO USE:&lt;/b&gt; Open this file in draw.io. Click a shape to select it, then Ctrl+C to copy. Switch to your diagram tab/window, Ctrl+V to paste. You can also select multiple shapes at once (Shift+click or drag-select)." style="text;html=1;strokeColor=#6c8ebf;fillColor=#dae8fc;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="900" y="80" width="870" height="60" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

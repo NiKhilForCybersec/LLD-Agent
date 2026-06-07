@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="LLD – Splunk Cloud Hybrid Security Monitoring">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2600" pageHeight="1740" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ============ TITLE ============ -->
+        <mxCell id="2" value="LLD – Splunk Cloud Hybrid Security Monitoring Architecture" style="text;html=1;strokeColor=none;fillColor=#4B2A6A;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontColor=#ffffff;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="2520" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- ============ ZONE BACKGROUNDS ============ -->
+
+        <!-- Zone 1 : Branch / On-Prem (green) -->
+        <mxCell id="3" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1FAF0;strokeColor=#57A64A;strokeWidth=3;verticalAlign=top;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="720" height="590" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="Branch / On-Prem Sources  (10.20.0.0/16)" style="text;html=1;strokeColor=none;fillColor=#57A64A;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontStyle=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="720" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- Zone 2 : HQ / Data Center (blue) -->
+        <mxCell id="5" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FB;strokeColor=#2E6DB4;strokeWidth=3;verticalAlign=top;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="700" width="720" height="620" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="HQ / Data Center  (10.30.0.0/16)" style="text;html=1;strokeColor=none;fillColor=#2E6DB4;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontStyle=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="700" width="720" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- Zone 4 : Splunk Cloud (purple) — CENTER -->
+        <mxCell id="7" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7F1FB;strokeColor=#7030A0;strokeWidth=4;verticalAlign=top;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="360" width="560" height="480" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="Splunk Cloud – Managed SIEM Platform" style="text;html=1;strokeColor=none;fillColor=#7030A0;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=14;fontStyle=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="360" width="560" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- Zone 5 : SOAR, ITSM & User Access (teal) — RIGHT -->
+        <mxCell id="9" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF5F4;strokeColor=#2E7D7B;strokeWidth=3;verticalAlign=top;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1680" y="120" width="600" height="620" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="SOAR, ITSM &amp; User Access" style="text;html=1;strokeColor=none;fillColor=#2E7D7B;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontStyle=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1680" y="120" width="600" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- Zone 3 : Cloud & SaaS Sources (orange) — BOTTOM-RIGHT -->
+        <mxCell id="11" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7EC;strokeColor=#E18A00;strokeWidth=3;verticalAlign=top;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="880" width="1240" height="400" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="Cloud &amp; SaaS Sources" style="text;html=1;strokeColor=none;fillColor=#E18A00;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontStyle=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="880" width="1240" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- ============ WAN / MPLS / INTERNET CLOUD ============ -->
+        <mxCell id="15" value="WAN / MPLS / Internet&#xa;&#xa;TCP 9997 — Splunk Forwarding&#xa;HTTPS 443 — Mgmt / API / Secure Connectivity" style="shape=cloud;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;fontStyle=1;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="800" y="600" width="210" height="190" as="geometry" />
+        </mxCell>
+
+        <!-- ============ ZONE 1 : BRANCH COMPONENTS ============ -->
+        <mxCell id="20" value="Network Devices" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDE7;strokeColor=#888888;strokeWidth=1;dashed=1;fontSize=10;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="60" y="132" width="340" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="Router" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.routers.router;" vertex="1" parent="1">
+          <mxGeometry x="85" y="162" width="56" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="22" value="Switch" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.switches.workgroup_switch;" vertex="1" parent="1">
+          <mxGeometry x="190" y="176" width="70" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="23" value="Wireless AP" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.wireless.wireless_access_point;" vertex="1" parent="1">
+          <mxGeometry x="305" y="160" width="50" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="24" value="Palo Alto Firewall" style="strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#FA582D;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.security.firewall;" vertex="1" parent="1">
+          <mxGeometry x="480" y="150" width="50" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="25" value="Windows DHCP Server" style="verticalLabelPosition=bottom;sketch=0;aspect=fixed;html=1;verticalAlign=top;strokeColor=none;align=center;outlineConnect=0;shape=mxgraph.citrix.dhcp_server;" vertex="1" parent="1">
+          <mxGeometry x="70" y="355" width="56" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="26" value="Windows / AD Servers" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#505050;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.office.servers.windows_server;" vertex="1" parent="1">
+          <mxGeometry x="210" y="358" width="52" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="27" value="Linux Servers" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#005F4B;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.linux_server;" vertex="1" parent="1">
+          <mxGeometry x="330" y="358" width="50" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="28" value="User Endpoints" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#036897;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.pc;" vertex="1" parent="1">
+          <mxGeometry x="450" y="358" width="50" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="29" value="Syslog Relay / Collector" style="verticalLabelPosition=bottom;sketch=0;html=1;fillColor=#6ABD46;strokeColor=#ffffff;verticalAlign=top;align=center;pointerEvents=1;points=[[0.085,0.085,0],[0.915,0.085,0],[0.915,0.915,0],[0.085,0.915,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.cisco_safe.compositeIcon;bgIcon=mxgraph.cisco_safe.architecture.generic_appliance;resIcon=mxgraph.cisco_safe.architecture.log_collector;" vertex="1" parent="1">
+          <mxGeometry x="110" y="490" width="64" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="30" value="Splunk Universal Forwarder" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#65A637;strokeColor=#3D6B22;fontColor=#ffffff;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="320" y="488" width="180" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="31" value="Splunk Heavy Forwarder" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4F8A28;strokeColor=#2E5417;fontColor=#ffffff;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="510" y="575" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="32" value="Local Collection &amp; Forwarding – Branch Site" style="text;html=1;strokeColor=#57A64A;fillColor=#D5E8D4;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="55" y="650" width="690" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- ============ ZONE 2 : HQ / DATA CENTER COMPONENTS ============ -->
+        <mxCell id="45" value="Core Network Devices" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.routers.router;" vertex="1" parent="1">
+          <mxGeometry x="70" y="752" width="58" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="50" value="Check Point FW" style="strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#E2231A;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.security.firewall;" vertex="1" parent="1">
+          <mxGeometry x="180" y="748" width="48" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="44" value="VMware ESXi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#607D8B;strokeColor=#37474F;fontColor=#ffffff;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="270" y="754" width="150" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="49" value="Palo Alto Cortex XDR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FA582D;strokeColor=#B23A18;fontColor=#ffffff;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="754" width="180" height="44" as="geometry" />
+        </mxCell>
+
+        <mxCell id="40" value="Infoblox DNS" style="verticalLabelPosition=bottom;sketch=0;aspect=fixed;html=1;verticalAlign=top;strokeColor=none;align=center;outlineConnect=0;shape=mxgraph.citrix.dns_server;" vertex="1" parent="1">
+          <mxGeometry x="75" y="848" width="54" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="41" value="Windows Servers" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#505050;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.office.servers.windows_server;" vertex="1" parent="1">
+          <mxGeometry x="185" y="852" width="52" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="42" value="Linux Servers" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#005F4B;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.linux_server;" vertex="1" parent="1">
+          <mxGeometry x="290" y="852" width="50" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="43" value="MS SQL Database" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontColor=#1B3A6B;fontSize=10;fontStyle=1;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="400" y="846" width="80" height="64" as="geometry" />
+        </mxCell>
+
+        <mxCell id="46" value="Syslog-NG Collector" style="verticalLabelPosition=bottom;sketch=0;html=1;fillColor=#2E6DB4;strokeColor=#ffffff;verticalAlign=top;align=center;pointerEvents=1;points=[[0.085,0.085,0],[0.915,0.085,0],[0.915,0.915,0],[0.085,0.915,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.cisco_safe.compositeIcon;bgIcon=mxgraph.cisco_safe.architecture.generic_appliance;resIcon=mxgraph.cisco_safe.architecture.log_collector;" vertex="1" parent="1">
+          <mxGeometry x="120" y="970" width="64" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="47" value="Splunk Universal Forwarder" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#65A637;strokeColor=#3D6B22;fontColor=#ffffff;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="320" y="975" width="180" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="48" value="Splunk Heavy Forwarder&#xa;(incl. Splunk DB Connect)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4F8A28;strokeColor=#2E5417;fontColor=#ffffff;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="1085" width="230" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="51" value="On-Prem Data Center – Enterprise HQ" style="text;html=1;strokeColor=#2E6DB4;fillColor=#DAE8FC;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="55" y="1290" width="690" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- ============ ZONE 4 : SPLUNK CLOUD COMPONENTS ============ -->
+        <mxCell id="60" value="Splunk Cloud  —  Managed Cloud SIEM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#65A637;strokeColor=#3D6B22;fontColor=#ffffff;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="402" width="520" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="61" value="Indexer 1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#EAF3E2;strokeColor=#65A637;fontColor=#2E5417;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="470" width="150" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="62" value="Indexer 2" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#EAF3E2;strokeColor=#65A637;fontColor=#2E5417;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1245" y="470" width="150" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="63" value="Indexer 3" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#EAF3E2;strokeColor=#65A637;fontColor=#2E5417;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1425" y="470" width="150" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="64" value="Enterprise Security&#xa;Search Head" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#4B2A6A;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="580" width="250" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="65" value="Non-ES Search Head&#xa;(Search · Reporting · Dashboards)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontColor=#1B3A6B;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="580" width="245" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="66" value="Enterprise Security · Correlation Searches · Notable Events" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D6C2E0;strokeColor=#7030A0;fontColor=#4B2A6A;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="660" width="510" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="67" value="Splunk Cloud Platform – Central Managed SIEM" style="text;html=1;strokeColor=#7030A0;fillColor=#E1D5E7;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="800" width="520" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- ============ ZONE 5 : SOAR / ITSM / USER ACCESS COMPONENTS ============ -->
+        <mxCell id="70" value="Splunk SOAR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4F8A28;strokeColor=#2E5417;fontColor=#ffffff;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1720" y="180" width="240" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="71" value="ServiceNow" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#62D84E;strokeColor=#3B7D27;fontColor=#ffffff;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="2010" y="180" width="230" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="72" value="SOC Analyst Workstation" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.laptop;" vertex="1" parent="1">
+          <mxGeometry x="1760" y="380" width="74" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="73" value="SIEM Admin / Manager" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#505050;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.pc;" vertex="1" parent="1">
+          <mxGeometry x="2090" y="380" width="52" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="74" value="SOAR Automation · ITSM Ticketing · Analyst &amp; Admin Access" style="text;html=1;strokeColor=#2E7D7B;fillColor=#D6ECEB;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="1700" y="712" width="560" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- ============ ZONE 3 : CLOUD & SAAS COMPONENTS ============ -->
+        <!-- Left source column -->
+        <mxCell id="80" value="Azure AD / Entra ID" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#005A9E;fontColor=#ffffff;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="945" width="200" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="82" value="Proofpoint" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0067B9;strokeColor=#004A85;fontColor=#ffffff;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="1015" width="200" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="84" value="CrowdStrike Falcon EDR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E01B22;strokeColor=#9C1217;fontColor=#ffffff;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="1085" width="200" height="46" as="geometry" />
+        </mxCell>
+        <!-- Right source column -->
+        <mxCell id="81" value="Office 365" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D83B01;strokeColor=#A02B00;fontColor=#ffffff;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1900" y="945" width="200" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="83" value="Zscaler Proxy" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0C6CB4;strokeColor=#084E83;fontColor=#ffffff;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1900" y="1015" width="200" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="85" value="AWS CloudTrail / GuardDuty" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF9900;strokeColor=#232F3E;fontColor=#232F3E;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1900" y="1085" width="200" height="46" as="geometry" />
+        </mxCell>
+        <!-- Centered Splunk ingestion collectors -->
+        <mxCell id="86" value="Splunk Add-on /&#xa;Data Manager / API Collector" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#65A637;strokeColor=#3D6B22;fontColor=#ffffff;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="945" width="240" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="87" value="Splunk HTTP Event Collector (HEC)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4F8A28;strokeColor=#2E5417;fontColor=#ffffff;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="1065" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="88" value="SaaS / Cloud Security Telemetry" style="text;html=1;strokeColor=#E18A00;fillColor=#FFE6CC;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="1055" y="1248" width="1210" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- ============ BRANCH INTERNAL EDGES ============ -->
+        <mxCell id="100" value="Syslog · UDP 514 / TCP 6514" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#E8820C;fontColor=#B25E00;fontSize=9;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="24" target="29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="101" value="UDP 514" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#E8820C;fontColor=#B25E00;fontSize=9;labelBackgroundColor=#ffffff;exitX=0.25;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="20" target="29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="102" value="WEF / WinRM 5985/5986" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#1F6FC4;fontColor=#1F6FC4;fontSize=9;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="25" target="30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="103" value="UF Traffic · TCP 9997" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#1F6FC4;fontColor=#1F6FC4;fontSize=9;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="26" target="30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="104" value="UDP 514 / TCP 6514" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#E8820C;fontColor=#B25E00;fontSize=9;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="27" target="29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="105" value="TCP 9997" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#1F6FC4;fontColor=#1F6FC4;fontSize=9;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="28" target="30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="106" value="TCP 9997" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#1F6FC4;fontColor=#1F6FC4;fontSize=9;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="29" target="31">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="107" value="TCP 9997" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#1F6FC4;fontColor=#1F6FC4;fontSize=9;labelBackgroundColor=#ffffff;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="30" target="31">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============ HQ INTERNAL EDGES ============ -->
+        <mxCell id="120" value="UDP 514 / TCP 6514" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#E8820C;fontColor=#B25E00;fontSize=9;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="40" target="46">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="121" value="UDP 514 / TCP 6514" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#E8820C;fontColor=#B25E00;fontSize=9;labelBackgroundColor=#ffffff;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="42" target="46">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="122" value="TCP 9997" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#1F6FC4;fontColor=#1F6FC4;fontSize=9;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="41" target="47">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="123" value="TCP 1433 / JDBC over TLS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#1F6FC4;fontColor=#1F6FC4;fontSize=9;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="43" target="48">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="575" y="878" />
+              <mxPoint x="575" y="1100" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="129" value="UDP 514" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#E8820C;fontColor=#B25E00;fontSize=9;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.1;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="45" target="46">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="124" value="UDP 514 / TCP 6514" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#E8820C;fontColor=#B25E00;fontSize=9;labelBackgroundColor=#ffffff;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.9;entryY=0.2;entryDx=0;entryDy=0;" edge="1" parent="1" source="44" target="46">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="125" value="TCP 9997" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#1F6FC4;fontColor=#1F6FC4;fontSize=9;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="46" target="48">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="126" value="HTTPS 443 API / Connector" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#7030A0;fontColor=#7030A0;fontSize=9;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="49" target="48">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="540" y="1110" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="127" value="UDP 514 / TCP 6514" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#E8820C;fontColor=#B25E00;fontSize=9;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="50" target="46">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="128" value="TCP 9997" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#1F6FC4;fontColor=#1F6FC4;fontSize=9;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.7;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="47" target="48">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============ SPLUNK CLOUD INTERNAL EDGES ============ -->
+        <mxCell id="143" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#888888;dashed=1;" edge="1" parent="1" source="60" target="62">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="140" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#888888;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="62" target="64">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="141" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#888888;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="62" target="65">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="142" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#9673A6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="64" target="66">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============ WAN / CROSS-ZONE EDGES ============ -->
+        <mxCell id="150" value="TCP 9997 / HTTPS 443" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2.5;strokeColor=#1F6FC4;fontColor=#1F6FC4;fontSize=9;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.2;entryDx=0;entryDy=0;" edge="1" parent="1" source="31" target="15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="151" value="TCP 9997 / HTTPS 443" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2.5;strokeColor=#1F6FC4;fontColor=#1F6FC4;fontSize=9;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.85;entryDx=0;entryDy=0;" edge="1" parent="1" source="48" target="15">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="790" y="1110" />
+              <mxPoint x="790" y="752" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="152" value="Forwarded Telemetry&#xa;TCP 9997 / HTTPS 443" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=3;strokeColor=#1F6FC4;fontColor=#1F6FC4;fontSize=10;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.18;entryDx=0;entryDy=0;" edge="1" parent="1" source="15" target="7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1020" y="695" />
+              <mxPoint x="1020" y="446" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ============ CLOUD / SAAS EDGES (left & right sources -> centered collectors) ============ -->
+        <mxCell id="170" value="HTTPS 443 API / Data Manager" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#7030A0;fontColor=#7030A0;fontSize=9;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="80" target="86">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="172" value="HTTPS 443 / Webhook / HEC" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#7030A0;fontColor=#7030A0;fontSize=9;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="82" target="87">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="174" value="HTTPS 443 API / Event Stream" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#7030A0;fontColor=#7030A0;fontSize=9;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.7;entryDx=0;entryDy=0;" edge="1" parent="1" source="84" target="87">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="171" value="HTTPS 443 API / O365 Add-on" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#7030A0;fontColor=#7030A0;fontSize=9;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.4;entryDx=0;entryDy=0;" edge="1" parent="1" source="81" target="86">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="173" value="HTTPS 443 / NSS Feed / Connector" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#7030A0;fontColor=#7030A0;fontSize=9;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.8;entryDx=0;entryDy=0;" edge="1" parent="1" source="83" target="86">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="175" value="HTTPS 443 / S3 / SQS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#7030A0;fontColor=#7030A0;fontSize=9;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.6;entryDx=0;entryDy=0;" edge="1" parent="1" source="85" target="87">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Collectors -> Splunk Cloud (both enter Splunk bottom, parallel) -->
+        <mxCell id="176" value="HTTPS 443" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2.5;strokeColor=#7030A0;fontColor=#7030A0;fontSize=9;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.9;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="86" target="7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="177" value="HTTPS 443 / HEC" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2.5;strokeColor=#7030A0;fontColor=#7030A0;fontSize=9;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.68;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="87" target="7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1408" y="1095" />
+              <mxPoint x="1408" y="860" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ============ SOAR / ITSM / ANALYST / ADMIN EDGES ============ -->
+        <!-- Splunk Cloud ES -> Splunk SOAR (green automation) -->
+        <mxCell id="160" value="HTTPS 443 API&#xa;Notable Events" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=3;strokeColor=#2E8B2E;fontColor=#207320;fontSize=9;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="66" target="70">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1640" y="684" />
+              <mxPoint x="1640" y="207" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <!-- Splunk SOAR -> ServiceNow (green automation) -->
+        <mxCell id="161" value="HTTPS 443 REST API&#xa;Create / Update Incident" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=3;strokeColor=#2E8B2E;fontColor=#207320;fontSize=9;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="70" target="71">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- ServiceNow -> SOC Analyst WS (green automation) -->
+        <mxCell id="162" value="Assigned Incident" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=3;strokeColor=#2E8B2E;fontColor=#207320;fontSize=9;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.9;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="71" target="72">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- SOC Analyst WS -> ServiceNow review (purple) -->
+        <mxCell id="164" value="HTTPS 443&#xa;Review Incidents" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#7030A0;fontColor=#7030A0;fontSize=9;labelBackgroundColor=#ffffff;dashed=1;exitX=0.7;exitY=0;exitDx=0;exitDy=0;entryX=0.6;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="72" target="71">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- SOC Analyst WS -> Splunk Cloud ES SH (purple) -->
+        <mxCell id="163" value="HTTPS 443&#xa;ES Search Head" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#7030A0;fontColor=#7030A0;fontSize=9;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.45;entryDx=0;entryDy=0;" edge="1" parent="1" source="72" target="7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1660" y="406" />
+              <mxPoint x="1660" y="576" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <!-- SIEM Admin -> Splunk Cloud (purple) -->
+        <mxCell id="165" value="HTTPS 443&#xa;Admin Console &amp; Search Heads" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#7030A0;fontColor=#7030A0;fontSize=9;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.32;entryDx=0;entryDy=0;" edge="1" parent="1" source="73" target="7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2116" y="470" />
+              <mxPoint x="1668" y="470" />
+              <mxPoint x="1668" y="514" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ============ BOTTOM : LEGEND ============ -->
+        <mxCell id="200" value="Legend (Traffic Types)" style="swimlane;startSize=30;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#555555;strokeWidth=2;fontSize=12;fontStyle=1;align=center;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1360" width="600" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="201" value="" style="rounded=1;fillColor=#E8820C;strokeColor=#E8820C;" vertex="1" parent="200">
+          <mxGeometry x="30" y="58" width="70" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="202" value="Orange — Syslog / Logs  (UDP 514 / TCP 6514)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;strokeColor=none;fillColor=none;" vertex="1" parent="200">
+          <mxGeometry x="120" y="45" width="460" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="203" value="" style="rounded=1;fillColor=#1F6FC4;strokeColor=#1F6FC4;" vertex="1" parent="200">
+          <mxGeometry x="30" y="103" width="70" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="204" value="Blue — Splunk Forwarding / Agent Traffic  (TCP 9997)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;strokeColor=none;fillColor=none;" vertex="1" parent="200">
+          <mxGeometry x="120" y="90" width="460" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="205" value="" style="rounded=1;fillColor=#7030A0;strokeColor=#7030A0;" vertex="1" parent="200">
+          <mxGeometry x="30" y="148" width="70" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="206" value="Purple — API / Management / Secure Ingestion  (HTTPS 443)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;strokeColor=none;fillColor=none;" vertex="1" parent="200">
+          <mxGeometry x="120" y="135" width="460" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="207" value="" style="rounded=1;fillColor=#2E8B2E;strokeColor=#2E8B2E;" vertex="1" parent="200">
+          <mxGeometry x="30" y="193" width="70" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="208" value="Green — Automation / SOAR / ITSM Flow" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;strokeColor=none;fillColor=none;" vertex="1" parent="200">
+          <mxGeometry x="120" y="180" width="460" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- ============ BOTTOM : PORT / PROTOCOL SUMMARY ============ -->
+        <mxCell id="220" value="Port / Protocol Summary" style="swimlane;startSize=30;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#555555;strokeWidth=2;fontSize=12;fontStyle=1;align=center;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="680" y="1360" width="900" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="221" value="Port / Protocol" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontStyle=1;fillColor=#EEEEEE;strokeColor=#999999;" vertex="1" parent="220">
+          <mxGeometry x="10" y="34" width="160" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="222" value="Description" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontStyle=1;fillColor=#EEEEEE;strokeColor=#999999;" vertex="1" parent="220">
+          <mxGeometry x="170" y="34" width="720" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="223" value="UDP 514" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fillColor=#FCEFE0;strokeColor=#999999;" vertex="1" parent="220">
+          <mxGeometry x="10" y="62" width="160" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="224" value="Syslog from network / security devices to collectors" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fillColor=#ffffff;strokeColor=#999999;spacingLeft=8;" vertex="1" parent="220">
+          <mxGeometry x="170" y="62" width="720" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="225" value="TCP 6514" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fillColor=#FCEFE0;strokeColor=#999999;" vertex="1" parent="220">
+          <mxGeometry x="10" y="90" width="160" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="226" value="Secure Syslog / Syslog over TLS" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fillColor=#ffffff;strokeColor=#999999;spacingLeft=8;" vertex="1" parent="220">
+          <mxGeometry x="170" y="90" width="720" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="227" value="TCP 9997" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fillColor=#E2ECF8;strokeColor=#999999;" vertex="1" parent="220">
+          <mxGeometry x="10" y="118" width="160" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="228" value="Splunk Universal / Heavy Forwarder traffic to Splunk Cloud" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fillColor=#ffffff;strokeColor=#999999;spacingLeft=8;" vertex="1" parent="220">
+          <mxGeometry x="170" y="118" width="720" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="229" value="HTTPS 443" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fillColor=#EEE3F5;strokeColor=#999999;" vertex="1" parent="220">
+          <mxGeometry x="10" y="146" width="160" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="230" value="API connectors, Splunk Cloud UI, HEC, SaaS integrations, SOAR &amp; ServiceNow" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fillColor=#ffffff;strokeColor=#999999;spacingLeft=8;" vertex="1" parent="220">
+          <mxGeometry x="170" y="146" width="720" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="231" value="TCP 1433" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fillColor=#E2ECF8;strokeColor=#999999;" vertex="1" parent="220">
+          <mxGeometry x="10" y="174" width="160" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="232" value="MS SQL database connectivity to Splunk DB Connect (if applicable)" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fillColor=#ffffff;strokeColor=#999999;spacingLeft=8;" vertex="1" parent="220">
+          <mxGeometry x="170" y="174" width="720" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="233" value="WinRM 5985/5986" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fillColor=#E2ECF8;strokeColor=#999999;" vertex="1" parent="220">
+          <mxGeometry x="10" y="202" width="160" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="234" value="Windows Event Forwarding / Windows event collection (if applicable)" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fillColor=#ffffff;strokeColor=#999999;spacingLeft=8;" vertex="1" parent="220">
+          <mxGeometry x="170" y="202" width="720" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- ============ BOTTOM : NOTES ============ -->
+        <mxCell id="250" value="Notes" style="swimlane;startSize=30;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#555555;strokeWidth=2;fontSize=12;fontStyle=1;align=center;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="1360" width="940" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="251" value="&lt;ul style=&quot;margin:0;padding-left:18px;&quot;&gt;&lt;li&gt;Splunk Cloud is the central managed SIEM platform for all security telemetry.&lt;/li&gt;&lt;li&gt;Branch and HQ logs are collected locally using Syslog Collectors, Universal Forwarders, and Heavy Forwarders.&lt;/li&gt;&lt;li&gt;Palo Alto Firewall, Check Point Firewall, Infoblox DNS, Linux, and VMware logs are collected using Syslog.&lt;/li&gt;&lt;li&gt;Windows DHCP and Windows Server events are collected using Splunk Universal Forwarder or Windows Event Forwarding.&lt;/li&gt;&lt;li&gt;Azure AD, Office 365, Proofpoint, Zscaler, CrowdStrike, and AWS logs are onboarded using Splunk Add-ons, Data Manager, API connectors, or HEC.&lt;/li&gt;&lt;li&gt;Splunk Cloud includes 3 Indexers, 1 Enterprise Security Search Head, and 1 Non-ES Search Head.&lt;/li&gt;&lt;li&gt;Enterprise Security generates notable events from correlation searches.&lt;/li&gt;&lt;li&gt;Splunk SOAR receives notable events from Splunk Enterprise Security.&lt;/li&gt;&lt;li&gt;Splunk SOAR creates or updates ServiceNow incidents using HTTPS 443 REST API.&lt;/li&gt;&lt;li&gt;SOC Analysts access Splunk Cloud and ServiceNow over HTTPS 443.&lt;/li&gt;&lt;li&gt;SIEM Admins access Splunk Cloud Admin Console and Search Heads over HTTPS 443.&lt;/li&gt;&lt;li&gt;All external integrations should use encrypted TLS communication.&lt;/li&gt;&lt;/ul&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=11;strokeColor=none;fillColor=none;spacingTop=4;" vertex="1" parent="250">
+          <mxGeometry x="10" y="36" width="920" height="306" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

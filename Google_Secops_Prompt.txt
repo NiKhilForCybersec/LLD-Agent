@@ -1,0 +1,139 @@
+Create a clean, enterprise-style Low-Level Design (LLD) network architecture diagram for a Google SecOps hybrid security monitoring environment.
+
+The diagram should look like a professional Visio / architecture slide with:
+- White background
+- Colored bordered network zones
+- Server, firewall, cloud, SIEM, SOAR, and ITSM icons
+- Directional arrows
+- Protocol and port labels on each connection
+- Bottom legend
+- Port/protocol summary table
+- Notes section
+
+Title:
+LLD – Google SecOps Hybrid Security Monitoring Architecture
+
+Use a wide landscape layout with four main vertical sections from left to right:
+
+1. Branch / On-Prem Sources
+Label: Branch / On-Prem Sources (10.20.0.0/16)
+Use a green border.
+
+Inside this section include:
+- Network Devices sub-panel with:
+  - Router
+  - Switch
+  - Wireless AP
+- Palo Alto Firewall
+- Windows DHCP Server
+- User Endpoints
+- Syslog Relay / Collector / Forwarder
+
+Connections:
+- Palo Alto Firewall to Syslog Relay using UDP 514 / TCP 6514, label it as Syslog.
+- Network devices to Syslog Relay using UDP 514.
+- Windows DHCP Server to collector using Windows Event Forwarding / WinRM 5985/5986.
+- User Endpoints to collector/forwarder using HTTPS 443.
+- Add a caption box at the bottom: Local Collection & Forwarding (Branch Site).
+
+2. HQ / Data Center
+Label: HQ / Data Center (10.30.0.0/16)
+Use a blue border.
+
+Inside this section include:
+- Infoblox DNS
+- Windows Servers
+- Linux Servers
+- Optional Core Network Devices
+- Syslog-NG Collector
+- Google SecOps Forwarder / Collector
+- Palo Alto Cortex XDR
+
+Connections:
+- Infoblox DNS to Syslog-NG Collector using UDP 514 / TCP 6514.
+- Linux Servers to Syslog-NG Collector using UDP 514 / TCP 6514.
+- Windows Servers to Syslog-NG Collector using WEF / WinRM 5985/5986.
+- Syslog-NG Collector to Google SecOps Forwarder / Collector.
+- Palo Alto Cortex XDR to Google SecOps Forwarder / Collector using HTTPS 443 API / Connector.
+- Google SecOps Forwarder / Collector to Google SecOps Cloud using HTTPS 443 Secure Ingestion / API.
+- Add a caption box at the bottom: On-Prem Data Center (Enterprise HQ).
+
+Between Branch and HQ:
+Add a WAN / MPLS / Internet cloud.
+Show secure forwarding and API connectivity through this cloud.
+Use labels:
+- HTTPS 443 Secure Forwarding / Collector Traffic
+- HTTPS 443 API / Secure Connectivity
+
+3. Google SecOps Cloud
+Use a purple border.
+Label: Google SecOps Cloud
+
+Inside this section show the following vertical flow:
+- Google SecOps Ingestion / Collector Endpoints
+- Google SecOps SIEM
+- Detection Engine
+- Search / Investigation
+
+Connections:
+- Google SecOps Forwarder / Collector from HQ sends data into Google SecOps Ingestion / Collector Endpoints using HTTPS 443.
+- Show internal downward arrows:
+  - Ingestion / Collector Endpoints to Google SecOps SIEM
+  - Google SecOps SIEM to Detection Engine
+  - Detection Engine to Search / Investigation
+- Add a caption box at the bottom: Google SecOps Cloud Platform (Google Cloud).
+
+4. SOAR & ITSM Automation
+Use an orange border.
+Label: SOAR & ITSM Automation
+
+Inside this section include:
+- Palo Alto XSOAR
+- ServiceNow
+- Incidents / Cases / Playbooks / Ticketing
+
+Connections:
+- Google SecOps sends incidents to Palo Alto XSOAR using HTTPS 443 API / Secure Integration.
+- Palo Alto XSOAR sends or updates tickets in ServiceNow using HTTPS 443 / REST API.
+- ServiceNow connects to Incidents / Cases / Playbooks / Ticketing.
+- Add a caption box at the bottom: Automation & ITSM Integration.
+
+Arrow color rules:
+- Orange arrows: Syslog / Logs, UDP 514 / TCP 6514
+- Blue arrows: Windows / Forwarder / Collector Traffic, WinRM / WEF / Agent
+- Purple arrows: API / Management / Secure Ingestion, HTTPS 443
+- Green arrows: Automation / Integration Flow
+
+Bottom legend:
+Create a legend box titled Legend (Traffic Types) with:
+- Orange: Syslog / Logs (UDP 514 / TCP 6514)
+- Blue: Windows / Forwarder / Collector Traffic (WinRM / WEF / Agent)
+- Purple: API / Management / Secure Ingestion (HTTPS 443)
+- Green: Automation / Integration Flow
+
+Bottom port/protocol summary table:
+Create a table titled Port / Protocol Summary with these rows:
+- UDP 514 — Syslog from network/security devices to collectors
+- TCP 6514 — Secure Syslog / Syslog over TLS
+- WinRM 5985/5986 — Windows Event Forwarding / collection
+- HTTPS 443 — API connectors, Google SecOps ingestion, XSOAR, ServiceNow integration
+
+Bottom notes section:
+Create a notes box with these bullet points:
+- Palo Alto Firewall and Infoblox DNS logs are collected via Syslog.
+- Windows DHCP events are collected using Windows Event Forwarding or secure collector methods.
+- Palo Alto Cortex XDR telemetry is onboarded through API / connector integration.
+- Google SecOps receives normalized telemetry for detection and investigation.
+- Incidents are sent from Google SecOps to Palo Alto XSOAR for orchestration.
+- Palo Alto XSOAR creates or updates tickets in ServiceNow.
+- All external integrations use encrypted HTTPS 443.
+
+Design style:
+- Professional enterprise architecture diagram
+- Similar to a Visio LLD network diagram
+- Clean vector style
+- High readability
+- Many labeled arrows
+- Use clear icons for firewall, DNS, DHCP, Windows, Linux, cloud SIEM, SOAR, and ITSM
+- Keep the layout dense but organized
+- Do not make it look like a screenshot or photo

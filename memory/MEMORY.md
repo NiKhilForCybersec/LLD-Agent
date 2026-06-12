@@ -1,0 +1,9 @@
+# Memory index
+
+One line per lesson. Loaded at the start of every run (CLAUDE.md step 0).
+Full protocol: [PROTOCOL.md](PROTOCOL.md). Core playbook: [../LLD-LESSONS-LEARNED.md](../LLD-LESSONS-LEARNED.md).
+
+## Lessons
+
+- [Verified icon recipes live in the playbook](lessons/icon-recipes-pointer.md) — never guess mxgraph.* names; playbook §3 first, then shapesearch.py
+- [Leadership visuals: describe shape, not labels](lessons/imagegen-no-dense-text.md) — image models garble dense text; zone titles only

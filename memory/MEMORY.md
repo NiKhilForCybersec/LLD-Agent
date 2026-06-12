@@ -11,3 +11,4 @@ Full protocol: [PROTOCOL.md](PROTOCOL.md). Core playbook: [../LLD-LESSONS-LEARNE
 - [Visuals must look like a diagram, not isometric art](lessons/visual-style-diagram-not-isometric.md) — flat 2D Microsoft-docs style is the default
 - [Zone headers: rounded swimlane, never rect + header bar](lessons/zone-headers-use-swimlane.md) — square header bars poke out of rounded zones
 - [LLDs must carry org-grade detail](lessons/org-grade-density-required.md) — hostnames/IPs/resource names + doc-control block; AI visual is cover art only
+- [Large LLDs: generate programmatically](lessons/generate-large-llds-programmatically.md) — v()/e() helper script, lanes as data, labels-on-top for icons

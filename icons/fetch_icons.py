@@ -18,6 +18,7 @@ ICONS = {
     "devops":    "svg/Microsoft_Azure_Resources/AzureDevOps.svg",
     "arc":       "svg/Microsoft_Azure_ArcCenterUX/AzureArcCenter.svg",
     "event-hubs":    "svg/Microsoft_Azure_EventHub/EventHub.svg",
+    "defender-iot":  "svg/Microsoft_Azure_IoT_Defender/IoTDefender.svg",
 }
 BASE = "https://raw.githubusercontent.com/maskati/azure-icons/{branch}/{path}"
 

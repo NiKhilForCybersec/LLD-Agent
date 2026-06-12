@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="Sentinel Custom Log Onboarding LLD">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" page="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ===== Title band ===== -->
+        <mxCell id="title" value="Custom Log Source Onboarding via Logs Ingestion API → Microsoft Sentinel — Low-Level Design  |  v1.1  |  2026-06-12  |  Draft — Internal" style="text;html=1;strokeColor=none;fillColor=#4B2A6A;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="2280" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Zone 1: On-prem source (green) ===== -->
+        <mxCell id="z1" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1FAF0;strokeColor=#57A64A;strokeWidth=3;verticalAlign=top;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="520" height="670" as="geometry" />
+        </mxCell>
+        <mxCell id="z1h" value="On-Premises Source Environment  (10.10.0.0/16)" style="text;html=1;strokeColor=none;fillColor=#57A64A;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontStyle=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="520" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="z1c" value="Source &amp; Local Collection" style="text;html=1;strokeColor=#57A64A;fillColor=#D5E8D4;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="55" y="720" width="490" height="22" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n1" value="Custom Application&#xa;(App Servers)" style="sketch=0;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam2.linux_server;fillColor=#005F4B;strokeColor=none;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="150" y="180" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="App Log Files&#xa;(JSON / CEF)" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#EAF3E2;strokeColor=#65A637;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="330" y="180" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="Custom Log Connector — HA Pair&#xa;(Logstash / Cribl / Python · disk buffer)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2E6DB4;strokeColor=#1A4E8A;fontColor=#ffffff;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="120" y="470" width="320" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n13" value="Egress FW&#xa;(FQDN allowlist)" style="sketch=0;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.security.firewall;fillColor=#FA582D;strokeColor=#ffffff;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="475" y="480" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ===== WAN cloud in corridor ===== -->
+        <mxCell id="c1" value="Internet&#xa;TLS 1.2+" style="shape=cloud;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=10;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="570" y="430" width="100" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Zone 2: Azure ingestion plane (blue) ===== -->
+        <mxCell id="z2" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FB;strokeColor=#2E6DB4;strokeWidth=3;verticalAlign=top;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="680" y="90" width="520" height="670" as="geometry" />
+        </mxCell>
+        <mxCell id="z2h" value="Azure — Identity &amp; Ingestion Plane (Azure Monitor)" style="text;html=1;strokeColor=none;fillColor=#2E6DB4;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontStyle=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="680" y="90" width="520" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="z2c" value="Authentication, Routing &amp; Schema Transform" style="text;html=1;strokeColor=#2E6DB4;fillColor=#DAE8FC;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="695" y="720" width="490" height="22" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n4" value="Microsoft Entra ID&#xa;Token Endpoint (SPN)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#005A9E;fontColor=#ffffff;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="760" y="170" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n12" value="Azure Key Vault&#xa;(SPN client secret)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#005A9E;fontColor=#ffffff;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="170" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="Data Collection&#xa;Endpoint (DCE)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2E6DB4;strokeColor=#1A4E8A;fontColor=#ffffff;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="720" y="430" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" value="Data Collection Rule&#xa;(DCR) — KQL Transform" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2E6DB4;strokeColor=#1A4E8A;fontColor=#ffffff;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="980" y="430" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Zone 3: Sentinel / LAW (purple, dominant) ===== -->
+        <mxCell id="z3" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7F1FB;strokeColor=#7030A0;strokeWidth=4;verticalAlign=top;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="90" width="560" height="670" as="geometry" />
+        </mxCell>
+        <mxCell id="z3h" value="Azure — Log Analytics Workspace + Microsoft Sentinel" style="text;html=1;strokeColor=none;fillColor=#7030A0;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontStyle=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="90" width="560" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="z3c" value="Detection &amp; Analytics — SIEM Core" style="text;html=1;strokeColor=#7030A0;fillColor=#E1D5E7;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="1295" y="720" width="530" height="22" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n7" value="Log Analytics Workspace&#xa;Custom Table: AppLogs_CL" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="430" width="240" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" value="Microsoft Sentinel&#xa;Analytics Rules · Hunting" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#7030A0;strokeColor=#4B2A6A;strokeWidth=3;fontColor=#ffffff;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="170" width="240" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" value="Incidents&#xa;&amp; Alerts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#B85450;strokeColor=#8E3B38;fontColor=#ffffff;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1650" y="175" width="160" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Zone 4: SOC (teal) ===== -->
+        <mxCell id="z4" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF5F4;strokeColor=#2E7D7B;strokeWidth=3;verticalAlign=top;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1920" y="90" width="400" height="670" as="geometry" />
+        </mxCell>
+        <mxCell id="z4h" value="SOC Response — Sentinel Automation &amp; Analysts" style="text;html=1;strokeColor=none;fillColor=#2E7D7B;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontStyle=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1920" y="90" width="400" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="z4c" value="Response &amp; Automation" style="text;html=1;strokeColor=#2E7D7B;fillColor=#D5E8E6;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="1935" y="720" width="370" height="22" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n10" value="Sentinel Automation&#xa;(Logic Apps Playbooks)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2E7D7B;strokeColor=#1F5755;fontColor=#ffffff;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1980" y="175" width="280" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n11" value="SOC Analyst&#xa;Workstation" style="sketch=0;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.laptop;fillColor=#036897;strokeColor=#ffffff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="2090" y="440" width="70" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Edges ===== -->
+        <mxCell id="e1" value="1. write logs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=9;labelBackgroundColor=#ffffff;strokeColor=#888888;fontColor=#555555;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n1" target="n2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="2. tail / read" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=9;labelBackgroundColor=#ffffff;strokeColor=#888888;fontColor=#555555;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n2" target="n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="3. egress" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=3;fontSize=9;labelBackgroundColor=#ffffff;strokeColor=#7030A0;fontColor=#7030A0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n3" target="n13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3b" value="HTTPS 443" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=3;fontSize=9;labelBackgroundColor=#ffffff;strokeColor=#7030A0;fontColor=#7030A0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n13" target="c1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="4b. OAuth2 token&#xa;(client credentials)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=9;labelBackgroundColor=#ffffff;strokeColor=#7030A0;fontColor=#7030A0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="c1" target="n4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="620" y="205" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4a" value="4a. fetch SPN secret (HTTPS 443)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;dashed=1;fontSize=9;labelBackgroundColor=#ffffff;strokeColor=#7030A0;fontColor=#7030A0;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="c1" target="n12">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="645" y="140" />
+              <mxPoint x="1090" y="140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="5. POST logs (Bearer)&#xa;HTTPS 443" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=3;fontSize=9;labelBackgroundColor=#ffffff;strokeColor=#7030A0;fontColor=#7030A0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="c1" target="n5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="6. route stream" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;dashed=1;fontSize=9;labelBackgroundColor=#ffffff;strokeColor=#888888;fontColor=#555555;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n5" target="n6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="7. transform + ingest" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;dashed=1;fontSize=9;labelBackgroundColor=#ffffff;strokeColor=#888888;fontColor=#555555;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n6" target="n7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="8. scheduled KQL analytics" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=9;labelBackgroundColor=#ffffff;strokeColor=#2E8B2E;fontColor=#207320;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="n7" target="n8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="9. create" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=9;labelBackgroundColor=#ffffff;strokeColor=#2E8B2E;fontColor=#207320;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n8" target="n9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="10. automation rules" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=9;labelBackgroundColor=#ffffff;strokeColor=#2E8B2E;fontColor=#207320;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n9" target="n10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="11. triage&#xa;(HTTPS 443)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=9;labelBackgroundColor=#ffffff;strokeColor=#7030A0;fontColor=#7030A0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="n11" target="n9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1880" y="465" />
+              <mxPoint x="1730" y="465" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" value="notify / enrich" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;dashed=1;fontSize=9;labelBackgroundColor=#ffffff;strokeColor=#2E8B2E;fontColor=#207320;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n10" target="n11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Bottom strip: Legend ===== -->
+        <mxCell id="leg" value="Legend" style="swimlane;startSize=30;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="800" width="520" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="leg1s" value="" style="rounded=1;html=1;fillColor=#7030A0;strokeColor=none;" vertex="1" parent="leg">
+          <mxGeometry x="20" y="50" width="70" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="leg1t" value="API / secure ingest / portal access (HTTPS 443)" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="leg">
+          <mxGeometry x="110" y="45" width="390" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="leg2s" value="" style="rounded=1;html=1;fillColor=#888888;strokeColor=none;" vertex="1" parent="leg">
+          <mxGeometry x="20" y="95" width="70" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="leg2t" value="Local log collection (on-prem)" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="leg">
+          <mxGeometry x="110" y="90" width="390" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="leg3s" value="" style="rounded=1;html=1;fillColor=none;strokeColor=#888888;strokeWidth=2;dashed=1;" vertex="1" parent="leg">
+          <mxGeometry x="20" y="140" width="70" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="leg3t" value="Azure-internal managed data plane" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="leg">
+          <mxGeometry x="110" y="135" width="390" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="leg4s" value="" style="rounded=1;html=1;fillColor=#2E8B2E;strokeColor=none;" vertex="1" parent="leg">
+          <mxGeometry x="20" y="185" width="70" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="leg4t" value="Detection / incident / automation flow" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="leg">
+          <mxGeometry x="110" y="180" width="390" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Bottom strip: Port / Protocol matrix ===== -->
+        <mxCell id="pt" value="Port / Protocol Matrix" style="swimlane;startSize=30;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="640" y="800" width="860" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="pth1" value="Flow" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fillColor=#EEEEEE;strokeColor=#CCCCCC;" vertex="1" parent="pt">
+          <mxGeometry x="10" y="45" width="150" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="pth2" value="Protocol / Port" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fillColor=#EEEEEE;strokeColor=#CCCCCC;" vertex="1" parent="pt">
+          <mxGeometry x="160" y="45" width="170" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="pth3" value="Destination" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fillColor=#EEEEEE;strokeColor=#CCCCCC;" vertex="1" parent="pt">
+          <mxGeometry x="330" y="45" width="280" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="pth4" value="Purpose" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fillColor=#EEEEEE;strokeColor=#CCCCCC;" vertex="1" parent="pt">
+          <mxGeometry x="610" y="45" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ptr0a" value="4a — Secret retrieval" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fillColor=#F7F1FB;strokeColor=#CCCCCC;spacingLeft=6;" vertex="1" parent="pt">
+          <mxGeometry x="10" y="71" width="150" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ptr0b" value="HTTPS / TCP 443" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;strokeColor=#CCCCCC;spacingLeft=6;" vertex="1" parent="pt">
+          <mxGeometry x="160" y="71" width="170" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ptr0c" value="{vault}.vault.azure.net" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;strokeColor=#CCCCCC;spacingLeft=6;" vertex="1" parent="pt">
+          <mxGeometry x="330" y="71" width="280" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ptr0d" value="SPN client secret (Key Vault)" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;strokeColor=#CCCCCC;spacingLeft=6;" vertex="1" parent="pt">
+          <mxGeometry x="610" y="71" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ptr1a" value="4b — OAuth2 token" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fillColor=#F7F1FB;strokeColor=#CCCCCC;spacingLeft=6;" vertex="1" parent="pt">
+          <mxGeometry x="10" y="97" width="150" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ptr1b" value="HTTPS / TCP 443" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;strokeColor=#CCCCCC;spacingLeft=6;" vertex="1" parent="pt">
+          <mxGeometry x="160" y="97" width="170" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ptr1c" value="login.microsoftonline.com" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;strokeColor=#CCCCCC;spacingLeft=6;" vertex="1" parent="pt">
+          <mxGeometry x="330" y="97" width="280" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ptr1d" value="SPN client-credentials token" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;strokeColor=#CCCCCC;spacingLeft=6;" vertex="1" parent="pt">
+          <mxGeometry x="610" y="97" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ptr2a" value="5 — Log ingestion" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fillColor=#F7F1FB;strokeColor=#CCCCCC;spacingLeft=6;" vertex="1" parent="pt">
+          <mxGeometry x="10" y="123" width="150" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ptr2b" value="HTTPS / TCP 443" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;strokeColor=#CCCCCC;spacingLeft=6;" vertex="1" parent="pt">
+          <mxGeometry x="160" y="123" width="170" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ptr2c" value="{dce}.ingest.monitor.azure.com" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;strokeColor=#CCCCCC;spacingLeft=6;" vertex="1" parent="pt">
+          <mxGeometry x="330" y="123" width="280" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ptr2d" value="Logs Ingestion API POST" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;strokeColor=#CCCCCC;spacingLeft=6;" vertex="1" parent="pt">
+          <mxGeometry x="610" y="123" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ptr3a" value="11 — Portal access" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fillColor=#F7F1FB;strokeColor=#CCCCCC;spacingLeft=6;" vertex="1" parent="pt">
+          <mxGeometry x="10" y="149" width="150" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ptr3b" value="HTTPS / TCP 443" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;strokeColor=#CCCCCC;spacingLeft=6;" vertex="1" parent="pt">
+          <mxGeometry x="160" y="149" width="170" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ptr3c" value="portal.azure.com / Sentinel" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;strokeColor=#CCCCCC;spacingLeft=6;" vertex="1" parent="pt">
+          <mxGeometry x="330" y="149" width="280" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ptr3d" value="Analyst triage &amp; investigation" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;strokeColor=#CCCCCC;spacingLeft=6;" vertex="1" parent="pt">
+          <mxGeometry x="610" y="149" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ptr4a" value="6–7 — Ingest pipeline" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fillColor=#F7F1FB;strokeColor=#CCCCCC;spacingLeft=6;" vertex="1" parent="pt">
+          <mxGeometry x="10" y="175" width="150" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ptr4b" value="Azure backbone (n/a)" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;strokeColor=#CCCCCC;spacingLeft=6;" vertex="1" parent="pt">
+          <mxGeometry x="160" y="175" width="170" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ptr4c" value="DCE → DCR → LAW" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;strokeColor=#CCCCCC;spacingLeft=6;" vertex="1" parent="pt">
+          <mxGeometry x="330" y="175" width="280" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ptr4d" value="Managed data plane (PaaS)" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;strokeColor=#CCCCCC;spacingLeft=6;" vertex="1" parent="pt">
+          <mxGeometry x="610" y="175" width="240" height="26" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ptr5a" value="8–10 — Detection chain" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fillColor=#F7F1FB;strokeColor=#CCCCCC;spacingLeft=6;" vertex="1" parent="pt">
+          <mxGeometry x="10" y="201" width="150" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ptr5b" value="Azure internal (n/a)" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;strokeColor=#CCCCCC;spacingLeft=6;" vertex="1" parent="pt">
+          <mxGeometry x="160" y="201" width="170" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ptr5c" value="Sentinel → Incidents → Playbooks" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;strokeColor=#CCCCCC;spacingLeft=6;" vertex="1" parent="pt">
+          <mxGeometry x="330" y="201" width="280" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ptr5d" value="Sentinel control plane" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;strokeColor=#CCCCCC;spacingLeft=6;" vertex="1" parent="pt">
+          <mxGeometry x="610" y="201" width="240" height="26" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Bottom strip: Notes ===== -->
+        <mxCell id="nt" value="Implementation Notes" style="swimlane;startSize=30;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1580" y="800" width="740" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="nt1" value="&lt;ul&gt;&lt;li&gt;SPN: &lt;b&gt;Monitoring Metrics Publisher&lt;/b&gt; role on the DCR (least privilege); client secret in &lt;b&gt;Azure Key Vault&lt;/b&gt;, rotated — never in connector config&lt;/li&gt;&lt;li&gt;Connector: &lt;b&gt;HA pair + local disk buffer&lt;/b&gt;; batch ≤&lt;b&gt;1 MB/call&lt;/b&gt; (gzip), retry with backoff on 429/503&lt;/li&gt;&lt;li&gt;DCR &lt;b&gt;transformKql&lt;/b&gt; maps raw JSON/CEF → AppLogs_CL schema; drop noisy fields at ingest to control cost&lt;/li&gt;&lt;li&gt;Table plan: &lt;b&gt;Analytics&lt;/b&gt; (required for scheduled analytics rules); retention per workspace policy&lt;/li&gt;&lt;li&gt;Pipeline health: alert on DCE/DCR error &amp;amp; latency metrics + &lt;b&gt;“no data received” watchdog&lt;/b&gt; analytics rule&lt;/li&gt;&lt;li&gt;DCE retained for &lt;b&gt;AMPLS / Private Link&lt;/b&gt; readiness (optional, removes public path); DCR-direct endpoints possible otherwise&lt;/li&gt;&lt;li&gt;Analyst access: Entra ID + Conditional Access / PIM; &lt;b&gt;Microsoft Sentinel Responder&lt;/b&gt; role; playbooks run with managed identity&lt;/li&gt;&lt;li&gt;Egress FW allowlist: *.ingest.monitor.azure.com, login.microsoftonline.com, &amp;lt;vault&amp;gt;.vault.azure.net&lt;/li&gt;&lt;/ul&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=10;" vertex="1" parent="nt">
+          <mxGeometry x="10" y="40" width="720" height="200" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

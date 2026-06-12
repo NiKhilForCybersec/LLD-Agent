@@ -20,6 +20,7 @@ import urllib.error
 import urllib.request
 
 OPENAI_URL = "https://api.openai.com/v1/images/generations"
+OPENAI_EDIT_URL = "https://api.openai.com/v1/images/edits"
 GOOGLE_URL = (
     "https://generativelanguage.googleapis.com/v1beta/models/"
     "{model}:generateContent"
@@ -67,6 +68,41 @@ def gen_openai(prompt, size, quality):
     return base64.b64decode(data["data"][0]["b64_json"])
 
 
+def gen_openai_edit(prompt, ref_image, size, quality, fidelity):
+    """Restyle an existing diagram render (preserves topology/labels far better
+    than text-to-image). Uses /v1/images/edits with input_fidelity."""
+    key = _require_key("OPENAI_API_KEY")
+    with open(ref_image, "rb") as f:
+        img = f.read()
+    boundary = "----lldagentboundary7MA4YWxkTrZu0gW"
+    def field(name, value):
+        return (f"--{boundary}\r\nContent-Disposition: form-data; "
+                f'name="{name}"\r\n\r\n{value}\r\n').encode()
+    body = b"".join([
+        field("model", "gpt-image-1"),
+        field("prompt", prompt),
+        field("size", size),
+        field("quality", quality),
+        field("input_fidelity", fidelity),
+        field("n", "1"),
+        (f"--{boundary}\r\nContent-Disposition: form-data; "
+         f'name="image"; filename="ref.png"\r\n'
+         f"Content-Type: image/png\r\n\r\n").encode(),
+        img, b"\r\n",
+        f"--{boundary}--\r\n".encode(),
+    ])
+    req = urllib.request.Request(
+        OPENAI_EDIT_URL, data=body, method="POST",
+        headers={"Authorization": f"Bearer {key}",
+                 "Content-Type": f"multipart/form-data; boundary={boundary}"})
+    try:
+        with urllib.request.urlopen(req, timeout=600) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        sys.exit(f"ERROR {e.code} from api.openai.com:\n{e.read().decode('utf-8','replace')}")
+    return base64.b64decode(data["data"][0]["b64_json"])
+
+
 def gen_google(prompt, model):
     key = _require_key("GEMINI_API_KEY")
     payload = {
@@ -100,6 +136,11 @@ def main():
                     help="openai only: low | medium | high (default high)")
     ap.add_argument("--google-model", default=GOOGLE_DEFAULT_MODEL,
                     help=f"google only (default {GOOGLE_DEFAULT_MODEL})")
+    ap.add_argument("--ref-image",
+                    help="openai only: restyle this PNG (images/edits endpoint) — "
+                         "preserves the real diagram's topology and labels")
+    ap.add_argument("--fidelity", default="high", choices=["low", "high"],
+                    help="openai --ref-image only: input_fidelity (default high)")
     args = ap.parse_args()
 
     prompt = args.prompt
@@ -110,8 +151,14 @@ def main():
         sys.exit("ERROR: empty prompt")
 
     if args.provider == "openai":
-        png = gen_openai(prompt, args.size, args.quality)
+        if args.ref_image:
+            png = gen_openai_edit(prompt, args.ref_image, args.size,
+                                  args.quality, args.fidelity)
+        else:
+            png = gen_openai(prompt, args.size, args.quality)
     else:
+        if args.ref_image:
+            sys.exit("ERROR: --ref-image is currently openai-only")
         png = gen_google(prompt, args.google_model)
 
     with open(args.out, "wb") as f:

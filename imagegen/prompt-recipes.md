@@ -43,3 +43,18 @@ corporate color palette anchored on <BRAND COLORS>. Minimal text: only short zon
 - Wrong emphasis → restate which element is "the large central focal point".
 - Keep every accepted prompt: save it next to the output as `<name>.visual-prompt.txt`
   and note the winning style in `memory/lessons/` so it becomes the user's default.
+
+## Restyle mode (--ref-image) — added 2026-06-12
+
+For an existing diagram render, prefer restyling over text-to-image:
+
+```bash
+python3 imagegen/generate_visual.py --provider openai \
+  --ref-image diagram-canvas.png --fidelity high \
+  --prompt "Restyle this exact diagram ... do not add, remove, move or rename anything ..." \
+  --out visual.png --size 1536x1024 --quality high
+```
+
+- Crop OFF the legend/matrix/notes strip before sending — tiny table text only garbles.
+- Preserves zones, boxes, arrows and overall composition; label text degrades as node
+  count rises (~40 nodes → decorative pseudo-text). Cover art only at that density.

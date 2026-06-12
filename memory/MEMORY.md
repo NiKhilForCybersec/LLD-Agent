@@ -12,3 +12,4 @@ Full protocol: [PROTOCOL.md](PROTOCOL.md). Core playbook: [../LLD-LESSONS-LEARNE
 - [Zone headers: rounded swimlane, never rect + header bar](lessons/zone-headers-use-swimlane.md) — square header bars poke out of rounded zones
 - [LLDs must carry org-grade detail](lessons/org-grade-density-required.md) — hostnames/IPs/resource names + doc-control block; AI visual is cover art only
 - [Large LLDs: generate programmatically](lessons/generate-large-llds-programmatically.md) — v()/e() helper script, lanes as data, labels-on-top for icons
+- [AI visuals rated 3/10 vs draw.io — ceiling + technique tree](lessons/imagegen-ratings-and-limits.md) — ref-image restyle for structure; draw.io is the quality lever

@@ -15,3 +15,4 @@ Full protocol: [PROTOCOL.md](PROTOCOL.md). Core playbook: [../LLD-LESSONS-LEARNE
 - [AI visuals rated 3/10 vs draw.io — ceiling + technique tree](lessons/imagegen-ratings-and-limits.md) — ref-image restyle for structure; draw.io is the quality lever
 - [Always export with -b 20](lessons/export-border-required.md) — zero-border exports clip zone strokes
 - [Image gen: auto-select newest gpt-image model](lessons/openai-best-model-auto.md) — gpt-image-2 via auto; small labels still mutate
+- [Latest official icons via icons/ pipeline](lessons/official-icon-pipeline.md) — fetch_icons.py + build_styles.py; Azure=official SVGs, AWS=aws4, SaaS=brand boxes

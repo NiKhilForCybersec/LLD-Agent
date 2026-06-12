@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """Generate the Contoso Financial enterprise Sentinel LLD (.drawio). v1.1 post-adversarial."""
 
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'icons'))
+from icon_styles import ICON_STYLES
+
+def az(key, fs=9, bold=True):
+    st = ICON_STYLES[key]
+    return st + (f'fontSize={fs};fontStyle=1;' if bold else f'fontSize={fs};')
+
 cells = []
 
 def v(cid, value, style, x, y, w, h, parent="1"):
@@ -93,15 +101,15 @@ e('eb4', '3. AMA — TLS 443&#xa;(branch endpoints)', BLUE, 'b4','inet', (0.5,1)
 # ---------- Zone 3: Azure hub ----------
 v('z3', 'Azure Platform — Tenant: contoso.onmicrosoft.com · Sub: SEC-PROD-001 · East US (paired: West US)', zone('#7030A0', '#F7F1FB', 4), 880, 390, 940, 860)
 v('z3c', 'RG: rg-secops-prod (ARM resources) — Entra ID &amp; Azure DevOps are tenant-level services', CAP('#7030A0','#E1D5E7'), 895, 1210, 910, 22)
-v('a1', 'Microsoft Entra ID — Token Endpoint&#xa;Tenant: contoso.onmicrosoft.com&#xa;SPN: spn-logingest-prod', box('#0078D4','#005A9E'), 920, 460, 240, 80)
-v('a2', 'Azure Key Vault kv-secops-prod&#xa;SPN secrets · 90-day rotation', box('#0078D4','#005A9E'), 1200, 460, 200, 80)
-v('a9', 'Ingestion Health — Azure Monitor&#xa;DCE/DCR error + latency metrics&#xa;no-data watchdog → SOC Teams', box('#5C7A29','#42591E'), 1440, 460, 340, 80)
-v('a3', 'Data Collection Endpoint&#xa;dce-secops-prod-eus&#xa;East US · AMPLS-ready', box('#2E6DB4','#1A4E8A'), 920, 640, 220, 80)
-v('a4', 'DCRs: dcr-win / dcr-syslog / dcr-custom&#xa;transformKql → normalized schemas&#xa;drop debug noise (−18% GB)', box('#2E6DB4','#1A4E8A'), 1180, 640, 260, 80)
-v('a6', 'law-secops-prod · East US&#xa;1.2 TB/day · 90 d hot / 2 y archive&#xa;AppLogs_CL · CommonSecurityLog&#xa;SecurityEvent · Syslog', 'shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=9;fontStyle=1;', 960, 800, 280, 100)
-v('a7', 'Microsoft Sentinel&#xa;220 analytics rules · NRT · UEBA&#xa;TI · Hunting · MITRE ATT&amp;CK', box('#7030A0','#4B2A6A')+'strokeWidth=3;fontSize=12;', 1380, 790, 360, 120)
+v('a1', 'Microsoft Entra ID — Token Endpoint&#xa;Tenant: contoso.onmicrosoft.com&#xa;SPN: spn-logingest-prod', az('entra-id'), 1008, 460, 64, 64)
+v('a2', 'Azure Key Vault&#xa;kv-secops-prod&#xa;SPN secrets · 90-day rotation', az('key-vault'), 1268, 460, 64, 64)
+v('a9', 'Ingestion Health — Azure Monitor&#xa;DCE/DCR error + latency metrics&#xa;no-data watchdog → SOC Teams', az('monitor'), 1578, 460, 64, 64)
+v('a3', 'Data Collection Endpoint&#xa;dce-secops-prod-eus&#xa;East US · AMPLS-ready', az('dce'), 998, 640, 64, 64)
+v('a4', 'DCRs: dcr-win / dcr-syslog / dcr-custom&#xa;transformKql → normalized schemas&#xa;drop debug noise (−18% GB)', az('dcr'), 1278, 640, 64, 64)
+v('a6', 'Log Analytics Workspace law-secops-prod · East US&#xa;1.2 TB/day · 90 d hot / 2 y archive&#xa;AppLogs_CL · CommonSecurityLog · SecurityEvent · Syslog', az('log-analytics'), 1064, 800, 72, 72)
+v('a7', 'Microsoft Sentinel&#xa;220 analytics rules · NRT · UEBA&#xa;TI · Hunting · MITRE ATT&amp;CK', az('sentinel', fs=11), 1516, 780, 88, 88)
 v('a5', 'Sentinel Native Data Connectors&#xa;M365 · Entra ID · Defender XDR · CrowdStrike FDR · Zscaler · AWS S3/SQS', box('#7030A0','#4B2A6A'), 920, 1080, 560, 90)
-v('a8', 'Azure DevOps&#xa;Sentinel content CI/CD&#xa;detection rules-as-code', box('#0078D4','#005A9E'), 1540, 1080, 240, 90)
+v('a8', 'Azure DevOps&#xa;Sentinel content CI/CD&#xa;detection rules-as-code', az('devops'), 1628, 1080, 64, 64)
 e('ei1', '9. Arc/AMA/API ingest&#xa;TLS 443 · ≈1.0 TB/day', PURP, 'inet','a3', (1,0.5),(0,0.5), [(855,680)], width=3)
 e('ei2', '8. OAuth2 token&#xa;(client credentials)', PURP, 'inet','a1', (0.5,0),(0,0.5), [(765,500)])
 e('ei3', '8a. fetch SPN secret', PURP, 'inet','a2', (0.75,0),(0.5,0), [(797,435),(1300,435)], dashed=True)
@@ -109,7 +117,7 @@ e('ea34', '10. route by stream', GRAY, 'a3','a4', (1,0.5),(0,0.5), font='#555555
 e('ea46', 'transform + ingest', GRAY, 'a4','a6', (0.5,1),(0.5,0), [(1310,760),(1100,760)], font='#555555', dashed=True)
 e('ea56', 'normalized ingest', GRAY, 'a5','a6', (0.32,0),(0.5,1), font='#555555', dashed=True)
 e('ea67', '12. KQL analytics', GREEN, 'a6','a7', (1,0.5),(0,0.5), font=GREEN_F)
-e('ea87', 'deploy content (CI/CD)', GREEN, 'a8','a7', (0.5,0),(0.75,1), font=GREEN_F, dashed=True)
+e('ea87', 'deploy content (CI/CD)', GREEN, 'a8','a7', (0.5,0),(1,0.9), font=GREEN_F, dashed=True)
 e('ea94', 'DCR/DCE metrics', GRAY, 'a4','a9', (0.5,0),(0.5,1), [(1310,600),(1610,600)], font='#555555', dashed=True)
 
 # ---------- Zone 4: SaaS & multi-cloud ----------
@@ -120,8 +128,11 @@ v('s2', 'Entra ID logs&#xa;SignIn / Audit', box('#0078D4','#005A9E'), 1100, 1400
 v('s3', 'Defender XDR&#xa;alerts / incidents', box('#0078D4','#005A9E'), 1290, 1400, 170, 70)
 v('s4', 'CrowdStrike&#xa;Falcon FDR', box('#E01B22','#A31318'), 1480, 1400, 160, 70)
 v('s5', 'Zscaler ZIA&#xa;NSS cloud feed', box('#0C6CB4','#085081'), 1660, 1400, 140, 70)
-v('s6', 'AWS prod accounts ×12 — org acct 112233445566&#xa;CloudTrail + GuardDuty → S3 + SQS (us-east-1)&#xa;cross-account IAM role: sentinel-ingest', box('#FF9900','#B26F00','#232F3E'), 1190, 1520, 300, 80)
-e('es1', '11. API pull — HTTPS 443', PURP, 's1','a5', (0.5,0),(0.1,1), lblx=-0.45)
+v('s6a', 'CloudTrail', 'sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=8;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudtrail;', 1240, 1505, 44, 44)
+v('s6b', 'GuardDuty', 'sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=8;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.guardduty;', 1318, 1505, 44, 44)
+v('s6c', 'S3 + SQS', 'sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#7AA116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=8;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;', 1396, 1505, 44, 44)
+v('s6', 'AWS prod accounts ×12 — org acct 1122334455 · us-east-1', 'text;html=1;align=center;verticalAlign=middle;fontSize=9;fontStyle=1;fontColor=#7A4F01;', 1150, 1582, 380, 18)
+e('es1', '11. API pull — HTTPS 443', PURP, 's1','a5', (0.5,0),(0.1,1), lblx=-0.15)
 e('es2', '', PURP, 's2','a5', (0.5,0),(0.3,1), [(1185,1310),(1088,1310)])
 e('es3', '', PURP, 's3','a5', (0.5,0),(0.5,1), [(1375,1295),(1200,1295)])
 e('es4', '', PURP, 's4','a5', (0.5,0),(0.7,1), [(1560,1280),(1312,1280)])

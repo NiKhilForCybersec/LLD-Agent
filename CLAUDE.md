@@ -39,7 +39,7 @@ Follow `skill/SKILL.md` (the draw.io engine) + the playbook. Key rules:
 
 ### 3. Audit loop — run ALL FIVE gates (audits/AUDIT-PIPELINE.md)
 1. **Structural lint** — `python3 skill/scripts/validate.py <file>.drawio` → 0 errors required.
-2. **Vision self-check** — export preview PNG (NO `-e`, `--width 2000`), read it, fix
+2. **Vision self-check** — export preview PNG (NO `-e`, `--width 2000 -b 20`), read it, fix
    overlaps/clipped labels/routing. Up to **4 rounds** (raised from 2 — leadership quality bar).
 3. **Completeness audit** — every component in the brief has a node AND ≥1 edge; every edge
    labeled with port/protocol; legend matches edge colors actually used; title block present.
@@ -55,7 +55,7 @@ Show the preview PNG, collect feedback, apply targeted XML edits (rules in `skil
 step 6), re-export, repeat until approved.
 
 ### 5. Final export
-- `.drawio.png` (WITH `-e -s 2`, then `python3 skill/scripts/repair_png.py` — mandatory),
+- `.drawio.png` (WITH `-e -s 2 -b 20`, then `python3 skill/scripts/repair_png.py` — mandatory),
   `.svg` and `.pdf` (WITH `-e`).
 
 ### 6. Leadership visual
@@ -80,4 +80,4 @@ step 6), re-export, repeat until approved.
 - Image gen needs `OPENAI_API_KEY` (OpenAI) or `GEMINI_API_KEY` (Google) in the environment.
   If missing, tell the user exactly which variable to export and continue with the draw.io
   deliverables in the meantime.
-- Preview PNGs: never `-e`, cap `--width 2000`. Final PNGs: `-e -s 2` + `repair_png.py`.
+- Preview PNGs: never `-e`, cap `--width 2000`, always `-b 20`. Final PNGs: `-e -s 2 -b 20` + `repair_png.py`. Never export without a border — strokes at the canvas edge get clipped.

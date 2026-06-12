@@ -24,12 +24,12 @@ $b  = "<path>\diagram"   # no extension
 python "<skill>\scripts\validate.py" "$b.drawio"
 
 # 2. preview PNG — NO -e, cap width <2576 for vision self-check
-& $d -x -f png --width 2400 -o "$b.png" "$b.drawio" 2>$null | Out-Null
+& $d -x -f png --width 2400 -b 20 -o "$b.png" "$b.drawio" 2>$null | Out-Null
 
 # 3. final exports — WITH -e (editable), then repair the PNG (draw.io truncates IEND)
-& $d -x -f png -e -s 2 -o "$b.drawio.png" "$b.drawio" 2>$null | Out-Null
-& $d -x -f svg -e     -o "$b.svg"        "$b.drawio" 2>$null | Out-Null
-& $d -x -f pdf -e     -o "$b.pdf"        "$b.drawio" 2>$null | Out-Null
+& $d -x -f png -e -s 2 -b 20 -o "$b.drawio.png" "$b.drawio" 2>$null | Out-Null
+& $d -x -f svg -e -b 20 -o "$b.svg"        "$b.drawio" 2>$null | Out-Null
+& $d -x -f pdf -e -b 20 -o "$b.pdf"        "$b.drawio" 2>$null | Out-Null
 python "<skill>\scripts\repair_png.py" "$b.drawio.png"
 ```
 

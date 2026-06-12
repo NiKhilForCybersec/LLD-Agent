@@ -13,3 +13,5 @@ Full protocol: [PROTOCOL.md](PROTOCOL.md). Core playbook: [../LLD-LESSONS-LEARNE
 - [LLDs must carry org-grade detail](lessons/org-grade-density-required.md) — hostnames/IPs/resource names + doc-control block; AI visual is cover art only
 - [Large LLDs: generate programmatically](lessons/generate-large-llds-programmatically.md) — v()/e() helper script, lanes as data, labels-on-top for icons
 - [AI visuals rated 3/10 vs draw.io — ceiling + technique tree](lessons/imagegen-ratings-and-limits.md) — ref-image restyle for structure; draw.io is the quality lever
+- [Always export with -b 20](lessons/export-border-required.md) — zero-border exports clip zone strokes
+- [Image gen: auto-select newest gpt-image model](lessons/openai-best-model-auto.md) — gpt-image-2 via auto; small labels still mutate

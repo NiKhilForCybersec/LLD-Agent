@@ -15,12 +15,38 @@ import argparse
 import base64
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
 
 OPENAI_URL = "https://api.openai.com/v1/images/generations"
 OPENAI_EDIT_URL = "https://api.openai.com/v1/images/edits"
+OPENAI_MODELS_URL = "https://api.openai.com/v1/models"
+
+
+def resolve_openai_model(key, requested):
+    """'auto' -> newest gpt-image-N[.M] base alias the key can use (skips -mini
+    and dated snapshots). Falls back to gpt-image-1 if listing fails."""
+    if requested != "auto":
+        return requested
+    try:
+        req = urllib.request.Request(OPENAI_MODELS_URL,
+                                     headers={"Authorization": f"Bearer {key}"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            ids = [m["id"] for m in json.loads(r.read())["data"]]
+        cands = []
+        for mid in ids:
+            m = re.fullmatch(r"gpt-image-(\d+(?:\.\d+)?)", mid)
+            if m:
+                cands.append((float(m.group(1)), mid))
+        if cands:
+            best = max(cands)[1]
+            print(f"model: {best} (auto-selected newest available)")
+            return best
+    except Exception as exc:
+        print(f"model list failed ({exc}); using gpt-image-1", file=sys.stderr)
+    return "gpt-image-1"
 GOOGLE_URL = (
     "https://generativelanguage.googleapis.com/v1beta/models/"
     "{model}:generateContent"
@@ -55,10 +81,10 @@ def _require_key(var):
     return key
 
 
-def gen_openai(prompt, size, quality):
+def gen_openai(prompt, size, quality, model="auto"):
     key = _require_key("OPENAI_API_KEY")
     payload = {
-        "model": "gpt-image-1",
+        "model": resolve_openai_model(key, model),
         "prompt": prompt,
         "size": size,            # 1024x1024 | 1536x1024 | 1024x1536 | auto
         "quality": quality,      # low | medium | high | auto
@@ -68,23 +94,28 @@ def gen_openai(prompt, size, quality):
     return base64.b64decode(data["data"][0]["b64_json"])
 
 
-def gen_openai_edit(prompt, ref_image, size, quality, fidelity):
+def gen_openai_edit(prompt, ref_image, size, quality, fidelity, model="auto"):
     """Restyle an existing diagram render (preserves topology/labels far better
     than text-to-image). Uses /v1/images/edits with input_fidelity."""
     key = _require_key("OPENAI_API_KEY")
+    model = resolve_openai_model(key, model)
     with open(ref_image, "rb") as f:
         img = f.read()
     boundary = "----lldagentboundary7MA4YWxkTrZu0gW"
     def field(name, value):
         return (f"--{boundary}\r\nContent-Disposition: form-data; "
                 f'name="{name}"\r\n\r\n{value}\r\n').encode()
-    body = b"".join([
-        field("model", "gpt-image-1"),
+    parts = [
+        field("model", model),
         field("prompt", prompt),
         field("size", size),
         field("quality", quality),
-        field("input_fidelity", fidelity),
         field("n", "1"),
+    ]
+    # input_fidelity is a gpt-image-1-family parameter; newer models reject it
+    if model.startswith("gpt-image-1"):
+        parts.append(field("input_fidelity", fidelity))
+    body = b"".join(parts + [
         (f"--{boundary}\r\nContent-Disposition: form-data; "
          f'name="image"; filename="ref.png"\r\n'
          f"Content-Type: image/png\r\n\r\n").encode(),
@@ -136,6 +167,8 @@ def main():
                     help="openai only: low | medium | high (default high)")
     ap.add_argument("--google-model", default=GOOGLE_DEFAULT_MODEL,
                     help=f"google only (default {GOOGLE_DEFAULT_MODEL})")
+    ap.add_argument("--openai-model", default="auto",
+                    help="openai only: image model id, or 'auto' = newest gpt-image-N available (default)")
     ap.add_argument("--ref-image",
                     help="openai only: restyle this PNG (images/edits endpoint) — "
                          "preserves the real diagram's topology and labels")
@@ -153,9 +186,9 @@ def main():
     if args.provider == "openai":
         if args.ref_image:
             png = gen_openai_edit(prompt, args.ref_image, args.size,
-                                  args.quality, args.fidelity)
+                                  args.quality, args.fidelity, args.openai_model)
         else:
-            png = gen_openai(prompt, args.size, args.quality)
+            png = gen_openai(prompt, args.size, args.quality, args.openai_model)
     else:
         if args.ref_image:
             sys.exit("ERROR: --ref-image is currently openai-only")

@@ -30,11 +30,11 @@ def e(cid, value, color, src, tgt, exit=None, entry=None, pts=None,
         f'        <mxCell id="{cid}" value="{value}" style="{st}" edge="1" parent="1" '
         f'source="{src}" target="{tgt}">\n          <mxGeometry relative="1"{lx} as="geometry">{wp}</mxGeometry>\n        </mxCell>')
 
-ORANGE, ORANGE_F = '#E8820C', '#B25E00'
-BLUE  = '#1F6FC4'
-PURP  = '#7030A0'
-GREEN, GREEN_F = '#2E8B2E', '#207320'
-GRAY  = '#888888'
+ORANGE, ORANGE_F = '#404040', '#404040'   # OT / industrial protocols
+BLUE  = '#1F4E79'                          # telemetry/API to cloud (accent 1)
+PURP  = '#1F4E79'
+GREEN, GREEN_F = '#548235', '#3F6428'      # response flow (accent 2)
+GRAY  = '#8C8C8C'
 ICON  = 'sketch=0;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;'
 def az(key, fs=9, label_top=False):
     st = ICON_STYLES[key] + f'fontSize={fs};fontStyle=1;'
@@ -42,20 +42,22 @@ def az(key, fs=9, label_top=False):
         st = st.replace('verticalLabelPosition=bottom;verticalAlign=top',
                         'verticalLabelPosition=top;verticalAlign=bottom')
     return st
-def box(fill, stroke, fc='#ffffff', fs=10):
-    return (f'rounded=1;whiteSpace=wrap;html=1;fillColor={fill};strokeColor={stroke};'
-            f'fontColor={fc};fontSize={fs};fontStyle=1;')
+def box(fill, stroke, fc='#262626', fs=10):
+    return (f'rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7F7F7F;'
+            f'fontColor=#262626;fontSize={fs};fontStyle=1;')
 def zone(border, fill, sw=3, start=28):
+    lw = 2.5 if sw >= 4 else (1 if sw <= 2 else 1.5)
     return (f'swimlane;rounded=1;html=1;startSize={start};'
-            f'fillColor={border};swimlaneFillColor={fill};strokeColor={border};'
-            f'strokeWidth={sw};fontColor=#ffffff;fontSize=12;fontStyle=1;pointerEvents=0;')
-CAP = lambda b,f: (f'text;html=1;strokeColor={b};fillColor={f};align=center;'
-                   'verticalAlign=middle;fontSize=10;fontStyle=1;rounded=1;')
+            f'fillColor=#ECECEC;swimlaneFillColor=#FFFFFF;strokeColor=#8C8C8C;'
+            f'strokeWidth={lw};fontColor=#333333;fontSize=12;fontStyle=1;pointerEvents=0;')
+CAP = lambda b,f: ('text;html=1;strokeColor=#BFBFBF;fillColor=#FAFAFA;align=center;'
+                   'verticalAlign=middle;fontSize=10;fontStyle=1;rounded=1;fontColor=#595959;')
 
 # ---------------- title ----------------
 v('title', 'Fabrikam Manufacturing — OT/ICS Security Monitoring · Microsoft Defender for IoT + Sentinel — Low-Level Design  |  v1.0  |  2026-06-12  |  Draft — Internal',
-  'text;html=1;strokeColor=none;fillColor=#4B2A6A;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=18;fontStyle=1;',
+  'text;html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontColor=#1F1F1F;fontSize=18;fontStyle=1;',
   40, 20, 2560, 50)
+v('titlerule', '', 'fillColor=#1F4E79;strokeColor=none;', 40, 72, 2560, 3)
 
 # ---------------- Z1: Plant floor (Purdue L0-L2) ----------------
 v('z1', 'Plant Floor — Purdue L0–L2 · Site FAB-DE1  (10.64.0.0/16)', zone('#57A64A', '#F1FAF0'), 40, 90, 640, 700)
@@ -63,11 +65,11 @@ v('z1c', 'Process control &amp; supervisory — passive monitoring only, no inli
 v('zl2', 'Purdue L2 — Supervisory  (VLAN 210 · 10.64.2.0/23)', zone('#65A637','#FFFFFF',2,24), 100, 140, 550, 310)
 v('scada', 'scada-srv-0[1-2] (HA)&#xa;AVEVA System Platform&#xa;10.64.2.11-12', box('#2E6DB4','#1A4E8A'), 20, 50, 240, 70, parent='zl2')
 v('eng', 'eng-ws-0[1-6] · jump-gated&#xa;TIA Portal / Studio 5000&#xa;10.64.3.0/26', box('#2E6DB4','#1A4E8A'), 290, 50, 240, 70, parent='zl2')
-v('hmi', 'HMI ×28&#xa;10.64.3.128/25', ICON+'shape=mxgraph.cisco.computers_and_peripherals.pc;fillColor=#036897;strokeColor=#ffffff;fontSize=9;', 80, 185, 50, 50, parent='zl2')
-v('l2sw', 'l2-sw-0[1-4] · Cat IE9300&#xa;SPAN source', ICON+'shape=mxgraph.cisco.switches.workgroup_switch;fillColor=#036897;strokeColor=#ffffff;fontSize=9;', 440, 180, 60, 60, parent='zl2')
+v('hmi', 'HMI ×28&#xa;10.64.3.128/25', ICON+'shape=mxgraph.cisco.computers_and_peripherals.pc;fillColor=#595959;strokeColor=#ffffff;fontSize=9;', 80, 185, 50, 50, parent='zl2')
+v('l2sw', 'l2-sw-0[1-4] · Cat IE9300&#xa;SPAN source', ICON+'shape=mxgraph.cisco.switches.workgroup_switch;fillColor=#595959;strokeColor=#ffffff;fontSize=9;', 440, 180, 60, 60, parent='zl2')
 v('zl01', 'Purdue L0/L1 — Process  (VLAN 110 · 10.64.1.0/24)', zone('#65A637','#FFFFFF',2,24), 100, 500, 550, 170)
 v('plc', 'PLC / RTU ×340&#xa;Modbus·DNP3·Profinet&#xa;S7-1500 / ControlLogix', box('#505050','#333333'), 40, 40, 250, 70, parent='zl01')
-v('sis', 'Safety Instrumented System&#xa;SIS — own isolated segment&#xa;NO telemetry (by design)', box('#FFFFFF','#C0392B','#C0392B')+'dashed=1;dashPattern=4 3;', 310, 40, 220, 70, parent='zl01')
+v('sis', 'Safety Instrumented System&#xa;SIS — own isolated segment&#xa;NO telemetry (by design)', box('','')+'dashed=1;dashPattern=4 3;strokeColor=#C00000;fontColor=#C00000;', 310, 40, 220, 70, parent='zl01')
 
 e('ep1', '1. master poll — Modbus TCP 502&#xa;DNP3 20000 · Profinet', ORANGE, 'scada','l2sw', (0.5,1),(0.5,0), [(210,300),(570,300)], font=ORANGE_F, lblx=-0.2)
 e('ep1b', '', ORANGE, 'l2sw','plc', (0.5,1),(0.25,0), [(570,420),(202,420)], font=ORANGE_F)
@@ -77,7 +79,7 @@ e('ep4', 'eng access (MOC)&#xa;S7comm 102 · ENIP 44818', GRAY, 'eng','l2sw', (0
 # ---------------- Z2: Site operations (Purdue L3) ----------------
 v('z2', 'Site Operations — Purdue L3  (10.65.0.0/16)', zone('#2E6DB4', '#EEF4FB'), 40, 930, 640, 450)
 v('z2c', 'Plant data services + passive OT network sensor', CAP('#2E6DB4','#DAE8FC'), 55, 1340, 420, 22)
-v('otfwm', 'ot-fw-m-0[1-2]&#xa;L2 → L3', ICON+'shape=mxgraph.cisco.security.firewall;fillColor=#FA582D;strokeColor=#ffffff;fontSize=9;', 60, 965, 55, 55)
+v('otfwm', 'ot-fw-m-0[1-2]&#xa;L2 → L3', ICON+'shape=mxgraph.cisco.security.firewall;fillColor=#C0504D;strokeColor=#ffffff;fontSize=9;', 60, 965, 55, 55)
 v('hist', 'pi-hist-0[1-2] (HA)&#xa;AVEVA PI historian&#xa;10.65.10.11-12 · Arc+AMA', box('#2E6DB4','#1A4E8A'), 140, 1000, 260, 70)
 v('otad', 'ot-dc0[1-2] AD DS&#xa;10.65.1.10-11 · Arc + AMA', 'sketch=0;html=1;verticalLabelPosition=top;verticalAlign=bottom;align=center;outlineConnect=0;shape=mxgraph.office.servers.windows_server;fillColor=#505050;strokeColor=none;fontSize=9;fontStyle=1;', 480, 1010, 60, 60)
 v('sensor', 'Defender for IoT Sensor (passive)&#xa;d4iot-sns-01 · HPE DL20 · 10.65.50.10&#xa;1.2k devices · 600 Mbps SPAN', box('#004E8C','#003765'), 140, 1150, 300, 80)
@@ -88,10 +90,10 @@ e('espan', '3. SPAN mirror — passive tap&#xa;(no IP, listen-only)', GRAY, 'l2s
 # ---------------- Z3: OT DMZ (Purdue L3.5) ----------------
 v('z3', 'OT DMZ — Purdue L3.5  (10.66.0.0/24)', zone('#E18A00', '#FFF7EC'), 40, 1410, 640, 330)
 v('z3c', 'Brokered egress only — deny-by-default, change-controlled (MOC)', CAP('#E18A00','#FFE6CC'), 55, 1700, 580, 22)
-v('otfws', 'ot-fw-s-0[1-2]&#xa;L3 → L3.5', ICON+'shape=mxgraph.cisco.security.firewall;fillColor=#FA582D;strokeColor=#ffffff;fontSize=9;', 80, 1480, 60, 60)
+v('otfws', 'ot-fw-s-0[1-2]&#xa;L3 → L3.5', ICON+'shape=mxgraph.cisco.security.firewall;fillColor=#C0504D;strokeColor=#ffffff;fontSize=9;', 80, 1480, 60, 60)
 v('cef', 'sentinel-cef-ot-0[1-2] (HA)&#xa;Arc + AMA-CEF · 10.66.0.21-22&#xa;keepalived VIP .20', box('#2E6DB4','#1A4E8A'), 180, 1470, 280, 80)
 v('proxy', 'd4iot-proxy-0[1-2] (HA, squid)&#xa;sensor → cloud TLS broker&#xa;10.66.0.31-32', box('#E18A00','#B26F00'), 180, 1600, 280, 60)
-v('otfwn', 'ot-fw-n-0[1-2]&#xa;L3.5 → IT/Internet', ICON+'shape=mxgraph.cisco.security.firewall;fillColor=#FA582D;strokeColor=#ffffff;fontSize=9;', 540, 1540, 60, 60)
+v('otfwn', 'ot-fw-n-0[1-2]&#xa;L3.5 → IT/Internet', ICON+'shape=mxgraph.cisco.security.firewall;fillColor=#C0504D;strokeColor=#ffffff;fontSize=9;', 540, 1540, 60, 60)
 e('eh1', '5. Arc + AMA — TLS 443&#xa;(direct to DCE via fw chain)', BLUE, 'hist','otfws', (0.9,1),(0.3,0), [(505,1455),(98,1455)], lblx=-0.3)
 e('eh2', '', BLUE, 'otad','otfws', (0.5,1),(0.7,0), [(510,1448),(122,1448)])
 e('efw1', 'OT netdev syslog&#xa;→ CEF TLS 6514', ORANGE, 'otfws','cef', (1,0.5),(0,0.5), font=ORANGE_F)
@@ -128,8 +130,8 @@ v('z5', 'Global SOC &amp; Plant Response — Follow-the-sun', zone('#2E7D7B', '#
 v('z5c', 'IT SOC + OT engineering response — joint runbooks', CAP('#2E7D7B','#D5E8E6'), 1895, 1210, 690, 22)
 v('o1', 'Sentinel Automation — Logic Apps&#xa;pb-ot-notify · pb-isolate-it-only&#xa;(no automated OT actions)', az('logic-apps', label_top=True), 1968, 480, 64, 64)
 v('o2', 'ServiceNow SIR — OT queue&#xa;fabrikam.service-now.com&#xa;bi-directional sync', box('#62D84E','#3F8F33','#1A3315'), 2300, 470, 240, 80)
-v('o4', 'SOC T1/T2/T3&#xa;PAW · VLAN 60', ICON+'shape=mxgraph.cisco.computers_and_peripherals.laptop;fillColor=#036897;strokeColor=#ffffff;fontSize=9;', 2150, 950, 70, 50)
-v('o5', 'OT Plant Engineer&#xa;on-call · approves any&#xa;plant-side action', ICON+'shape=mxgraph.cisco.computers_and_peripherals.pc;fillColor=#2E7D7B;strokeColor=#ffffff;fontSize=9;', 1970, 1050, 55, 55)
+v('o4', 'SOC T1/T2/T3&#xa;PAW · VLAN 60', ICON+'shape=mxgraph.cisco.computers_and_peripherals.laptop;fillColor=#595959;strokeColor=#ffffff;fontSize=9;', 2150, 950, 70, 50)
+v('o5', 'OT Plant Engineer&#xa;on-call · approves any&#xa;plant-side action', ICON+'shape=mxgraph.cisco.computers_and_peripherals.pc;fillColor=#595959;strokeColor=#ffffff;fontSize=9;', 1970, 1050, 55, 55)
 e('eo1', '13. incidents → automation rules', GREEN, 'a7','o1', (1,0.5),(0,0.5), [(1848,512)], font=GREEN_F)
 e('eo2', '14. create / update INC&#xa;REST 443', GREEN, 'o1','o2', (1,0.5),(0,0.5), font=GREEN_F)
 e('eo3', 'assignment / notify', GREEN, 'o2','o4', (0.5,1),(1,0.5), [(2420,975)], font=GREEN_F, dashed=True)
@@ -138,11 +140,10 @@ e('eo5', '15. portal · KQL&#xa;TLS 443', PURP, 'o4','a7', (0,0.5),(1,0.25), [(1
 
 # ---------------- Legend ----------------
 v('leg', 'Legend', 'swimlane;startSize=30;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;fontStyle=1;', 40, 1780, 560, 300)
-LROW = [('#E8820C', 0, 'OT / industrial protocols (Modbus, DNP3, OPC-UA, PI)'),
-        ('#1F6FC4', 0, 'Agent / sensor telemetry (Arc+AMA, D4IoT — TLS 443)'),
-        ('#7030A0', 0, 'API / auth / ingest / portal (HTTPS 443)'),
-        ('#2E8B2E', 0, 'Detection / incident / response flow'),
-        ('#888888', 1, 'Passive SPAN tap / Azure-internal / eng access')]
+LROW = [('#404040', 0, 'OT / industrial protocols (Modbus, DNP3, OPC-UA, PI)'),
+        ('#1F4E79', 0, 'Telemetry / API / auth / portal to cloud (TLS 443)'),
+        ('#548235', 0, 'Detection / incident / response flow'),
+        ('#8C8C8C', 1, 'Passive SPAN tap / Azure-internal / eng access')]
 for i,(col,dash,txt) in enumerate(LROW):
     y = 48+i*48
     st = f'rounded=1;html=1;fillColor={"none" if dash else col};strokeColor={col if dash else "none"};' + ('strokeWidth=2;dashed=1;' if dash else '')
@@ -168,7 +169,7 @@ ROWS=[
 for i,row in enumerate(ROWS):
     y=64+i*24
     for j,(hx,hw) in enumerate(COLS):
-        fill=';fillColor=#F7F1FB' if j==0 else ''
+        fill=';fillColor=#F5F5F5' if j==0 else ''
         v(f'ptr{i}_{j}',row[j],f'text;html=1;align=left;verticalAlign=middle;fontSize=9;strokeColor=#CCCCCC;spacingLeft=6{fill};',hx,y,hw,24,parent='pt')
 
 # ---------------- Notes ----------------

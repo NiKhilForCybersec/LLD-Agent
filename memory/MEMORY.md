@@ -16,3 +16,4 @@ Full protocol: [PROTOCOL.md](PROTOCOL.md). Core playbook: [../LLD-LESSONS-LEARNE
 - [Always export with -b 20](lessons/export-border-required.md) — zero-border exports clip zone strokes
 - [Image gen: auto-select newest gpt-image model](lessons/openai-best-model-auto.md) — gpt-image-2 via auto; small labels still mutate
 - [Latest official icons via icons/ pipeline](lessons/official-icon-pipeline.md) — fetch_icons.py + build_styles.py; Azure=official SVGs, AWS=aws4, SaaS=brand boxes
+- [Default theme: plain corporate](lessons/plain-corporate-theme.md) — monochrome base, icons are the color, 2 muted edge accents; overrides playbook §2 palette

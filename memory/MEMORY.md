@@ -8,3 +8,4 @@ Full protocol: [PROTOCOL.md](PROTOCOL.md). Core playbook: [../LLD-LESSONS-LEARNE
 - [Verified icon recipes live in the playbook](lessons/icon-recipes-pointer.md) — never guess mxgraph.* names; playbook §3 first, then shapesearch.py
 - [Leadership visuals: describe shape, not labels](lessons/imagegen-no-dense-text.md) — image models garble dense text; zone titles only
 - [draw.io html labels strip <placeholder> tokens](lessons/drawio-html-strips-angle-brackets.md) — use {name} not &lt;name&gt; in labels
+- [Visuals must look like a diagram, not isometric art](lessons/visual-style-diagram-not-isometric.md) — flat 2D Microsoft-docs style is the default

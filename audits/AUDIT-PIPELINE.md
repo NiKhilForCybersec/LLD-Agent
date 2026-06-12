@@ -44,8 +44,14 @@ Build a checklist FROM THE BRIEF, then verify each item against the XML + PNG:
 - [ ] Edge colors follow the traffic-type convention AND the Legend lists exactly the
       colors used — no extra rows, none missing.
 - [ ] Port/Protocol table rows match the edges drawn.
-- [ ] Zones labeled with name + CIDR where applicable.
-- [ ] Title block: diagram title, environment, version, date. Footer/notes present.
+- [ ] Zones labeled with name + CIDR where applicable, plus subscription/resource-group
+      (cloud) or site (on-prem) context in the zone caption.
+- [ ] **Org-grade node detail:** every node carries implementation-level identifiers —
+      hostname/IP (on-prem), resource name + region (cloud), product/version or plan
+      where relevant. A box that says only "Server" or "Key Vault" fails this gate.
+- [ ] Title block: diagram title, environment, version, date, status/classification.
+- [ ] **Document Control block** present: version history rows (version, date, author,
+      change summary, approver).
 
 Report the checklist with ✔/✘ per item; fix every ✘.
 

@@ -19,6 +19,17 @@ ICONS = {
     "arc":       "svg/Microsoft_Azure_ArcCenterUX/AzureArcCenter.svg",
     "event-hubs":    "svg/Microsoft_Azure_EventHub/EventHub.svg",
     "defender-iot":  "svg/Microsoft_Azure_IoT_Defender/IoTDefender.svg",
+    "expressroute":  "svg/Microsoft_Azure_HybridNetworking/ExpressRoute.svg",
+    "azure-firewall": "svg/Microsoft_Azure_HybridNetworking/CloudNativeFirewall.svg",
+    "vnet":          "svg/Microsoft_Azure_Network/VirtualNetwork.svg",
+    "bastion":       "svg/Microsoft_Azure_HybridNetworking/BastionHost.svg",
+    "ampls":         "svg/AppInsightsExtension/PrivateLinkScope.svg",
+    "private-link":  "svg/Microsoft_Azure_Network/PrivateLinkService.svg",
+    "aks":           "svg/Microsoft_Azure_ContainerService/ManagedClusters.svg",
+    "vm":            "svg/Microsoft_Azure_Compute/VirtualMachine.svg",
+    "webapp":        "svg/WebsitesExtension/Webapp.svg",
+    "sql-mi":        "svg/SqlAzureExtension/ManagedInstance.svg",
+    "activity-log":  "svg/Microsoft_Azure_ActivityLog/ActivityLogAsset.svg",
 }
 BASE = "https://raw.githubusercontent.com/maskati/azure-icons/{branch}/{path}"
 

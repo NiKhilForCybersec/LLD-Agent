@@ -74,9 +74,22 @@ Hub-and-spoke placement that worked:
 
 ## 2. Zone scaffold (copy-paste)
 
-Each zone = a `pointerEvents=0` background rounded-rect + a colored header text bar at the
-same x/y. Edges attach to component cells, never to the background, so `pointerEvents=0`
-keeps the background from stealing connections.
+**Use a rounded `swimlane` per zone — NOT a background rect + separate header bar.**
+A square-cornered header bar laid over a `rounded=1` background pokes out of the corner
+radius (user-flagged defect, 2026-06-12). The swimlane's built-in title band follows the
+rounded outline. Edges attach to component cells, never to the zone, so `pointerEvents=0`
+keeps the zone from stealing connections; children stay `parent="1"` with absolute coords.
+
+```xml
+<mxCell id="z1" value="Branch / On-Prem Sources  (10.20.0.0/16)"
+  style="swimlane;rounded=1;html=1;startSize=28;fillColor=#57A64A;swimlaneFillColor=#F1FAF0;strokeColor=#57A64A;strokeWidth=3;fontColor=#ffffff;fontSize=12;fontStyle=1;pointerEvents=0;"
+  vertex="1" parent="1">
+  <mxGeometry x="40" y="90" width="720" height="590" as="geometry" />
+</mxCell>
+```
+(`fillColor` = title band color, `swimlaneFillColor` = body tint.)
+
+Legacy two-piece variant (avoid for new diagrams):
 
 ```xml
 <!-- background -->

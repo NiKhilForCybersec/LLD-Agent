@@ -12,11 +12,8 @@
         </mxCell>
 
         <!-- ===== Zone 1: On-prem source (green) ===== -->
-        <mxCell id="z1" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1FAF0;strokeColor=#57A64A;strokeWidth=3;verticalAlign=top;pointerEvents=0;" vertex="1" parent="1">
+        <mxCell id="z1" value="On-Premises Source Environment  (10.10.0.0/16)" style="swimlane;rounded=1;html=1;startSize=28;fillColor=#57A64A;swimlaneFillColor=#F1FAF0;strokeColor=#57A64A;strokeWidth=3;fontColor=#ffffff;fontSize=12;fontStyle=1;pointerEvents=0;" vertex="1" parent="1">
           <mxGeometry x="40" y="90" width="520" height="670" as="geometry" />
-        </mxCell>
-        <mxCell id="z1h" value="On-Premises Source Environment  (10.10.0.0/16)" style="text;html=1;strokeColor=none;fillColor=#57A64A;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontStyle=1;pointerEvents=0;" vertex="1" parent="1">
-          <mxGeometry x="40" y="90" width="520" height="28" as="geometry" />
         </mxCell>
         <mxCell id="z1c" value="Source &amp; Local Collection" style="text;html=1;strokeColor=#57A64A;fillColor=#D5E8D4;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;rounded=1;" vertex="1" parent="1">
           <mxGeometry x="55" y="720" width="490" height="22" as="geometry" />
@@ -41,11 +38,8 @@
         </mxCell>
 
         <!-- ===== Zone 2: Azure ingestion plane (blue) ===== -->
-        <mxCell id="z2" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FB;strokeColor=#2E6DB4;strokeWidth=3;verticalAlign=top;pointerEvents=0;" vertex="1" parent="1">
+        <mxCell id="z2" value="Azure — Identity &amp; Ingestion Plane (Azure Monitor)" style="swimlane;rounded=1;html=1;startSize=28;fillColor=#2E6DB4;swimlaneFillColor=#EEF4FB;strokeColor=#2E6DB4;strokeWidth=3;fontColor=#ffffff;fontSize=12;fontStyle=1;pointerEvents=0;" vertex="1" parent="1">
           <mxGeometry x="680" y="90" width="520" height="670" as="geometry" />
-        </mxCell>
-        <mxCell id="z2h" value="Azure — Identity &amp; Ingestion Plane (Azure Monitor)" style="text;html=1;strokeColor=none;fillColor=#2E6DB4;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontStyle=1;pointerEvents=0;" vertex="1" parent="1">
-          <mxGeometry x="680" y="90" width="520" height="28" as="geometry" />
         </mxCell>
         <mxCell id="z2c" value="Authentication, Routing &amp; Schema Transform" style="text;html=1;strokeColor=#2E6DB4;fillColor=#DAE8FC;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;rounded=1;" vertex="1" parent="1">
           <mxGeometry x="695" y="720" width="490" height="22" as="geometry" />
@@ -65,11 +59,8 @@
         </mxCell>
 
         <!-- ===== Zone 3: Sentinel / LAW (purple, dominant) ===== -->
-        <mxCell id="z3" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7F1FB;strokeColor=#7030A0;strokeWidth=4;verticalAlign=top;pointerEvents=0;" vertex="1" parent="1">
+        <mxCell id="z3" value="Azure — Log Analytics Workspace + Microsoft Sentinel" style="swimlane;rounded=1;html=1;startSize=28;fillColor=#7030A0;swimlaneFillColor=#F7F1FB;strokeColor=#7030A0;strokeWidth=4;fontColor=#ffffff;fontSize=12;fontStyle=1;pointerEvents=0;" vertex="1" parent="1">
           <mxGeometry x="1280" y="90" width="560" height="670" as="geometry" />
-        </mxCell>
-        <mxCell id="z3h" value="Azure — Log Analytics Workspace + Microsoft Sentinel" style="text;html=1;strokeColor=none;fillColor=#7030A0;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontStyle=1;pointerEvents=0;" vertex="1" parent="1">
-          <mxGeometry x="1280" y="90" width="560" height="28" as="geometry" />
         </mxCell>
         <mxCell id="z3c" value="Detection &amp; Analytics — SIEM Core" style="text;html=1;strokeColor=#7030A0;fillColor=#E1D5E7;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;rounded=1;" vertex="1" parent="1">
           <mxGeometry x="1295" y="720" width="530" height="22" as="geometry" />
@@ -86,11 +77,8 @@
         </mxCell>
 
         <!-- ===== Zone 4: SOC (teal) ===== -->
-        <mxCell id="z4" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF5F4;strokeColor=#2E7D7B;strokeWidth=3;verticalAlign=top;pointerEvents=0;" vertex="1" parent="1">
+        <mxCell id="z4" value="SOC Response — Sentinel Automation &amp; Analysts" style="swimlane;rounded=1;html=1;startSize=28;fillColor=#2E7D7B;swimlaneFillColor=#EAF5F4;strokeColor=#2E7D7B;strokeWidth=3;fontColor=#ffffff;fontSize=12;fontStyle=1;pointerEvents=0;" vertex="1" parent="1">
           <mxGeometry x="1920" y="90" width="400" height="670" as="geometry" />
-        </mxCell>
-        <mxCell id="z4h" value="SOC Response — Sentinel Automation &amp; Analysts" style="text;html=1;strokeColor=none;fillColor=#2E7D7B;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontStyle=1;pointerEvents=0;" vertex="1" parent="1">
-          <mxGeometry x="1920" y="90" width="400" height="28" as="geometry" />
         </mxCell>
         <mxCell id="z4c" value="Response &amp; Automation" style="text;html=1;strokeColor=#2E7D7B;fillColor=#D5E8E6;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;rounded=1;" vertex="1" parent="1">
           <mxGeometry x="1935" y="720" width="370" height="22" as="geometry" />
